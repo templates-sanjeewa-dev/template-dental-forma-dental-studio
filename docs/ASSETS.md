@@ -13,3 +13,5 @@ All photos are provisional stock references for a fictional website concept, not
 - Photos currently use remote Next Image URLs. Check actual rendering/crops, verify permissions, and localize optimized approved assets before final release. No downloaded image binaries have been committed.
 - Wordmark and F-dot favicon: original project design; brand clearance has not been performed.
 - Typography: Manrope and Inter via next/font/google.
+
+Stage 6: original SVG service illustrations and care benefit icons are embedded in TypeScript components. They are decorative, not anatomical or clinical guidance. The three previous treatment stock photos and consultation stock photo remain in the source catalog for possible later use but are not rendered in the redesigned main homepage. Existing team, studio and smile photos remain provisional.

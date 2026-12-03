@@ -27,10 +27,10 @@ export const treatmentDetails = {
 } as const;
 
 export const carePrinciples = [
-  { number: "01", title: "Time to listen", text: "A conversation about your priorities, concerns and expectations before discussing treatment." },
-  { number: "02", title: "Clarity at every step", text: "An understandable explanation of options, possible benefits, limitations and anticipated costs." },
-  { number: "03", title: "Comfort comes first", text: "Space to ask questions, discuss dental anxiety and agree on an approach that works for you." },
-  { number: "04", title: "Care with a long view", text: "A focus on prevention, oral health and treatment decisions suited to your individual needs." },
+  { number: "01", title: "We listen first", text: "Time to discuss your concerns and what matters most to you." },
+  { number: "02", title: "Clear information", text: "Understand your options, costs and next steps before deciding." },
+  { number: "03", title: "Comfort comes first", text: "Discuss dental anxiety and find an approach that suits you." },
+  { number: "04", title: "Personalized care", text: "Treatment decisions based on your individual oral health needs." },
 ] as const;
 
 // Role-based examples deliberately avoid invented names, credentials or employment claims.
@@ -39,14 +39,14 @@ export const sampleTeam = [
     id: "general-care",
     role: "General & preventive care",
     title: "Your everyday dental partner.",
-    description: "A sample clinician profile focused on routine visits, prevention and long-term oral health.",
+    description: "Sample role focused on routine visits, prevention and long-term oral health.",
     photo: homePhotos.dentistOne,
   },
   {
     id: "cosmetic-care",
     role: "Cosmetic & restorative care",
     title: "A considered approach to your smile.",
-    description: "A sample clinician profile focused on discussing smile goals, function and suitable treatment options.",
+    description: "Sample role focused on smile goals, function and suitable treatment options.",
     photo: homePhotos.dentistTwo,
   },
 ] as const;

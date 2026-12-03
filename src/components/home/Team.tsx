@@ -1,25 +1,34 @@
 import EditorialPhoto from "@/components/ui/EditorialPhoto";
+import Arrow from "@/components/ui/Arrow";
 import { sampleTeam } from "@/data/home-content";
 
 export default function Team() {
   return (
-    <section id="team" className="shell editorial-section team-section" aria-labelledby="team-title">
-      <div className="editorial-heading">
-        <div><p className="eyebrow section-kicker">04 / THE PEOPLE BEHIND THE CARE</p><h2 id="team-title" className="editorial-title">Expertise with<em>a human touch.</em></h2></div>
-        <p>Get a feel for how a practice can introduce its dental team, explain each clinician’s focus, and help patients feel more comfortable before a visit.</p>
+    <section id="team" className="shell contemporary-section" aria-labelledby="team-title">
+      <div className="content-panel team-panel">
+        <div className="editorial-heading">
+          <div><p className="section-pill">Our team</p><h2 id="team-title" className="editorial-title">Meet the people behind your care.</h2></div>
+          <p>A good dental experience starts with feeling comfortable with the people caring for you.</p>
+        </div>
+        <div className="team-grid">
+          {sampleTeam.map((member) => (
+            <article className="team-profile" key={member.id}>
+              <figure>
+                <EditorialPhoto photo={member.photo} sizes="(max-width: 620px) 85vw, 28vw" className="team-photo" />
+                <figcaption>Illustrative portrait</figcaption>
+              </figure>
+              <div className="team-profile-copy"><h3>{member.role}</h3><p>{member.description}</p></div>
+            </article>
+          ))}
+          <div className="team-invitation">
+            <span className="team-invitation-mark" aria-hidden="true">f.</span>
+            <h3>Find the right care for you.</h3>
+            <p>Start with a conversation about your needs, concerns and next steps.</p>
+            <a href="#new-patients" className="button button-primary">Plan your first visit <Arrow /></a>
+          </div>
+        </div>
+        <p className="team-disclosure">Sample roles with illustrative stock portraits, not actual Forma clinicians. Real profiles and credentials must be verified by the practice.</p>
       </div>
-      <div className="team-editorial-grid">
-        {sampleTeam.map((member, index) => (
-          <article className="team-profile" key={member.id}>
-            <figure>
-              <EditorialPhoto photo={member.photo} sizes="(max-width: 620px) 90vw, 43vw" className="team-photo" />
-              <figcaption>Illustrative portrait · Sample role {index + 1}</figcaption>
-            </figure>
-            <div className="team-profile-copy"><p className="eyebrow">{member.role}</p><h3>{member.title}</h3><p>{member.description}</p></div>
-          </article>
-        ))}
-      </div>
-      <p className="team-disclosure">These are demonstration roles with stock portraits, not actual Forma clinicians. Names, qualifications and biographies will be supplied and verified by the real practice.</p>
     </section>
   );
 }

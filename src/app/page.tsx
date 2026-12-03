@@ -3,7 +3,6 @@ import Footer from "@/components/layout/Footer";
 import Hero from "@/components/home/Hero";
 import Welcome from "@/components/home/Welcome";
 import Treatments from "@/components/home/Treatments";
-import Difference from "@/components/home/Difference";
 import Team from "@/components/home/Team";
 import Studio from "@/components/home/Studio";
 import SmileFeature from "@/components/home/SmileFeature";
@@ -25,7 +24,6 @@ export default function Home() {
         <Hero />
         <Welcome />
         <Treatments />
-        <Difference />
         <Team />
         <Studio />
         <SmileFeature />

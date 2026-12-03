@@ -10,3 +10,10 @@ Stage 5 foundation:
 - No fabricated working hours, contact details, clinical outcomes, patient reviews or credentials. Keep the fictional practice disclosure visible. Appointment links lead to a demo preview only.
 - Stage 6: practice introduction, benefits, treatment cards, team and clinic experience. Stage 7: patient resources, appointment banners, journal, FAQs and footer. Stage 8: image rights/optimization, responsive, accessibility, performance and production verification.
 - Existing lower sections are preserved during Stage 5, with shared typography adapted. Their layout and copy will be recomposed in Stages 6–7.
+
+Stage 6 main content:
+- Consolidate the practice overview and four care benefits within one white rounded panel; preserve the #difference anchor.
+- Three service categories use original, decorative vector illustrations rather than inconsistent stock photos. Their action links go to the appointment preview until standalone treatment routes exist.
+- Two compact role-based team cards and a patient information invitation. No fabricated staff names or credentials.
+- Group three clinic photographs into one compact studio gallery and use a light-blue cosmetic care banner. Existing photographs remain provisional; no newly licensed/downloaded assets were added.
+- Patient resources, final appointment section and footer remain for Stage 7.
