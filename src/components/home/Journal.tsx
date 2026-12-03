@@ -23,18 +23,18 @@ function JournalArt({ index }: { index: number }) {
 
 export default function Journal() {
   return (
-    <section id="journal" className="journal-section editorial-section" aria-labelledby="journal-title">
-      <div className="shell">
+    <section id="journal" className="shell contemporary-section" aria-labelledby="journal-title">
+      <div className="content-panel journal-panel">
         <div className="editorial-heading">
-          <div><p className="eyebrow section-kicker">09 / THE FORMA JOURNAL</p><h2 id="journal-title" className="editorial-title">A little more<em>understanding.</em></h2></div>
-          <p>Thoughtful reading for the questions that come up before and between dental visits.</p>
+          <div><p className="section-pill">The Forma journal</p><h2 id="journal-title" className="editorial-title">Helpful reads for a healthier smile.</h2></div>
+          <p>Practical guides to help you feel informed before and between dental visits.</p>
         </div>
         <div className="journal-grid">
           {journalArticles.map((article, index) => (
             <article id={article.slug} className={`journal-entry journal-entry-${index + 1}`} key={article.slug}>
-              <div className="journal-cover"><span>FORMA JOURNAL / 0{index + 1}</span><JournalArt index={index}/><span>FIELD NOTES ON DENTAL CARE</span></div>
+              <div className="journal-cover"><span>{article.category}</span><JournalArt index={index}/></div>
               <div className="journal-copy">
-                <p className="eyebrow">{article.category}</p><h3>{article.title}</h3><p>{article.excerpt}</p>
+                <h3>{article.title}</h3><p>{article.excerpt}</p>
                 <details className="journal-details">
                   <summary><span className="journal-read">Read article</span><span className="journal-close">Close article</span><span aria-hidden="true" className="disclosure-plus">+</span></summary>
                   <div className="journal-body">{article.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
@@ -43,7 +43,7 @@ export default function Journal() {
             </article>
           ))}
         </div>
-        <p className="resource-note">Sample educational content, not individual dental advice. A real practice should review and approve its published articles.</p>
+        <p className="resource-note">Sample educational articles, not individual dental advice. Content requires review by a real practice before launch.</p>
       </div>
     </section>
   );

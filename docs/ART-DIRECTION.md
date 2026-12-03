@@ -17,3 +17,10 @@ Stage 6 main content:
 - Two compact role-based team cards and a patient information invitation. No fabricated staff names or credentials.
 - Group three clinic photographs into one compact studio gallery and use a light-blue cosmetic care banner. Existing photographs remain provisional; no newly licensed/downloaded assets were added.
 - Patient resources, final appointment section and footer remain for Stage 7.
+
+Stage 7 patient resources and closing experience:
+- Combine first-visit guidance and insurance in one white panel, retaining the #insurance anchor.
+- Add a compact light-blue appointment invitation after team profiles. Final navy appointment panel retains a clearly labeled three-step preview, not a real booking flow.
+- Three journal cards retain their original SVG illustrations and full expandable sample articles; six FAQs use native disclosure controls.
+- Use a compact inset navy footer with complete navigation and visible demo/privacy disclosures. No invented location, hours, phone or insurance affiliations.
+- Stage 8 remains responsible for runtime build, browser, image optimization and accessibility verification.

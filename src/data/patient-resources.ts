@@ -14,7 +14,7 @@ export const financingTopics = [
 export const journalArticles = [
   {
     slug: "first-dental-visit",
-    category: "PATIENT GUIDE",
+    category: "Patient guide",
     title: "Making the most of your first dental visit.",
     excerpt: "A little preparation can make your first conversation feel more comfortable.",
     paragraphs: [
@@ -24,7 +24,7 @@ export const journalArticles = [
   },
   {
     slug: "cosmetic-consultation",
-    category: "SMILE CONVERSATIONS",
+    category: "Cosmetic care",
     title: "Questions to ask at a cosmetic consultation.",
     excerpt: "Start with your goals, rather than a particular procedure.",
     paragraphs: [
@@ -34,7 +34,7 @@ export const journalArticles = [
   },
   {
     slug: "understanding-dental-costs",
-    category: "PRACTICAL CARE",
+    category: "Practical care",
     title: "Understanding the cost of your dental care.",
     excerpt: "Clear information helps you make an informed decision.",
     paragraphs: [

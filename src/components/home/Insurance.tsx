@@ -3,19 +3,15 @@ import { financingTopics } from "@/data/patient-resources";
 
 export default function Insurance() {
   return (
-    <section id="insurance" className="shell editorial-section insurance-section" aria-labelledby="insurance-title">
-      <div className="insurance-panel">
-        <div className="insurance-intro">
-          <p className="eyebrow section-kicker">08 / INSURANCE & PAYMENT</p>
-          <h2 id="insurance-title" className="editorial-title">Clarity before<em>you commit.</em></h2>
-          <p>Understanding your options is an important part of feeling confident about care. Start with an informed conversation about coverage and costs.</p>
-          <a href="#faq" className="editorial-link">Explore common questions <Arrow /></a>
-        </div>
-        <div className="insurance-topics">
-          {financingTopics.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>)}
-          <p className="insurance-disclosure">Illustrative information only. No insurer affiliation, financing offer or specific coverage is represented by Forma.</p>
-        </div>
+    <section id="insurance" className="insurance-panel" aria-labelledby="insurance-title">
+      <p className="insurance-label"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" strokeWidth="1.6"/><path d="M3 10h18m-13 5h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg> Insurance &amp; payment</p>
+      <h3 id="insurance-title" className="resource-subtitle">Understand your costs.</h3>
+      <p className="insurance-intro">Ask about coverage, estimates and payment options before agreeing to care.</p>
+      <div className="insurance-topics">
+        {financingTopics.map((item) => <article key={item.title}><h4>{item.title}</h4><p>{item.description}</p></article>)}
       </div>
+      <a href="#faq" className="editorial-link">Common payment questions <Arrow /></a>
+      <p className="insurance-disclosure">Sample information only. No insurer partnerships, financing offers or coverage guarantees.</p>
     </section>
   );
 }

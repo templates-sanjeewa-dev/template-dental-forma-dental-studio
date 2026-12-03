@@ -7,7 +7,7 @@ import Team from "@/components/home/Team";
 import Studio from "@/components/home/Studio";
 import SmileFeature from "@/components/home/SmileFeature";
 import NewPatients from "@/components/home/NewPatients";
-import Insurance from "@/components/home/Insurance";
+import VisitBanner from "@/components/home/VisitBanner";
 import Journal from "@/components/home/Journal";
 import PatientFaq from "@/components/home/PatientFaq";
 import Appointment from "@/components/home/Appointment";
@@ -25,10 +25,10 @@ export default function Home() {
         <Welcome />
         <Treatments />
         <Team />
+        <VisitBanner />
         <Studio />
         <SmileFeature />
         <NewPatients />
-        <Insurance />
         <Journal />
         <PatientFaq />
         <Appointment />

@@ -3,20 +3,27 @@ import { patientFaqs } from "@/data/patient-resources";
 
 export default function PatientFaq() {
   return (
-    <section id="faq" className="shell editorial-section faq-section" aria-labelledby="faq-title">
-      <div className="faq-intro">
-        <p className="eyebrow section-kicker">10 / YOUR QUESTIONS</p>
-        <h2 id="faq-title" className="editorial-title">Good to<em>know.</em></h2>
-        <p>A few helpful starting points for your next dental conversation.</p>
-        <a href="#visit" className="editorial-link">Explore the visit experience <Arrow /></a>
-      </div>
-      <div className="patient-faq-list">
-        {patientFaqs.map(([question, answer]) => (
-          <details key={question} className="patient-faq">
-            <summary><span>{question}</span><span className="disclosure-plus" aria-hidden="true">+</span></summary>
-            <p>{answer}</p>
-          </details>
-        ))}
+    <section id="faq" className="shell contemporary-section" aria-labelledby="faq-title">
+      <div className="content-panel faq-panel">
+        <div className="faq-intro">
+          <p className="section-pill">Frequently asked questions</p>
+          <h2 id="faq-title" className="editorial-title">A few things to know.</h2>
+          <p>Answers to common questions about appointments, treatments and payment.</p>
+          <a href="#new-patients" className="editorial-link">New patient information <Arrow /></a>
+          <div className="faq-help">
+            <h3>Planning your first visit?</h3>
+            <p>See how a visit can begin with a conversation.</p>
+            <a href="#visit" className="button button-outline">Explore an appointment <Arrow /></a>
+          </div>
+        </div>
+        <div className="patient-faq-list">
+          {patientFaqs.map(([question, answer]) => (
+            <details key={question} className="patient-faq">
+              <summary><span>{question}</span><span className="disclosure-plus" aria-hidden="true">+</span></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );

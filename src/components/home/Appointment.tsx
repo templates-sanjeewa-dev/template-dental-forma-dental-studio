@@ -1,24 +1,30 @@
 import Arrow from "@/components/ui/Arrow";
 
+const visitSteps = [
+  { title: "Choose your visit", text: "Select a reason for your appointment." },
+  { title: "Find a time", text: "Review available times in a real booking system." },
+  { title: "Review & confirm", text: "Check the details before sending a request." },
+] as const;
+
 export default function Appointment() {
   return (
-    <section id="visit" className="shell appointment-section" aria-labelledby="appointment-title">
+    <section id="visit" className="shell contemporary-section appointment-section" aria-labelledby="appointment-title">
       <div className="appointment-panel">
         <div className="appointment-copy">
-          <p className="eyebrow section-kicker">11 / THE NEXT STEP</p>
-          <h2 id="appointment-title" className="editorial-title">A healthier smile starts<em>with a conversation.</em></h2>
-          <p>Discover what a simple, thoughtful appointment experience could look like.</p>
-          <a className="button appointment-button" href="#appointment-example">See how a visit begins <Arrow direction="down" /></a>
+          <p className="section-pill">Appointments</p>
+          <h2 id="appointment-title" className="editorial-title">Take the first step toward better dental care.</h2>
+          <p>Whether it is your first visit or you have questions about a treatment, start by exploring the appointment process.</p>
+          <a className="button appointment-button" href="#appointment-example">View the booking preview <Arrow direction="down" /></a>
         </div>
         <div id="appointment-example" className="appointment-example">
-          <p className="eyebrow">APPOINTMENT EXPERIENCE / PREVIEW</p>
-          <h3>Your visit, step by step.</h3>
+          <div className="appointment-preview-heading">
+            <div><p className="eyebrow">How it works</p><h3>Book in three steps.</h3></div>
+            <span className="appointment-demo-label">Demo</span>
+          </div>
           <ol>
-            <li><span aria-hidden="true">01</span>Choose a reason for visiting</li>
-            <li><span aria-hidden="true">02</span>Explore appointment preferences</li>
-            <li><span aria-hidden="true">03</span>Review your request</li>
+            {visitSteps.map((step, index) => <li key={step.title}><span className="appointment-step-number" aria-hidden="true">{index + 1}</span><div><h4>{step.title}</h4><p>{step.text}</p></div></li>)}
           </ol>
-          <p className="appointment-disclaimer">This is a preview of a future booking flow, not an appointment system. No real appointments or patient information are accepted.</p>
+          <p className="appointment-disclaimer">Booking preview only. No real appointments or patient information are accepted.</p>
         </div>
       </div>
     </section>
