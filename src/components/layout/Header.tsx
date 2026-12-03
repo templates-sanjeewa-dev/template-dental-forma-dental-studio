@@ -65,17 +65,18 @@ export default function Header() {
         <a href="#visit" className="button button-primary header-cta" onClick={closeMenus}>Book a visit <Arrow /></a>
         <button type="button" ref={toggle} className="menu-toggle" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setMobileOpen((open) => !open)}><span/><span/></button>
       </div>
-      {(
-        <nav hidden={!mobileOpen} id="mobile-navigation" className="mobile-navigation shell" aria-label="Mobile navigation">
+      <nav hidden={!mobileOpen} id="mobile-navigation" className="mobile-navigation shell" aria-label="Mobile navigation">
           <a href="#approach" onClick={closeMenus}>Our approach <Arrow /></a>
           <a href="#treatments" onClick={closeMenus}>Treatments <Arrow /></a>
           {featuredTreatments.map((item) => <a className="mobile-sub-link" key={item.id} href={`#${item.id}`} onClick={closeMenus}>{item.name}</a>)}
           <a href="#team" onClick={closeMenus}>Our team <Arrow /></a>
           <a href="#studio" onClick={closeMenus}>Inside the studio <Arrow /></a>
-          <a href="#visit" onClick={closeMenus}>Patient information <Arrow /></a>
+          <a href="#new-patients" onClick={closeMenus}>Patient information <Arrow /></a>
+          <a href="#insurance" onClick={closeMenus}>Insurance &amp; payment <Arrow /></a>
+          <a href="#journal" onClick={closeMenus}>Journal <Arrow /></a>
+          <a href="#faq" onClick={closeMenus}>FAQs <Arrow /></a>
           <a className="button button-primary" href="#visit" onClick={closeMenus}>Book a visit <Arrow /></a>
-        </nav>
-      )}
+      </nav>
     </header>
   );
 }
