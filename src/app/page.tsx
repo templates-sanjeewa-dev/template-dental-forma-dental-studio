@@ -1,69 +1,34 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Header from "@/components/layout/Header";
+import Hero from "@/components/home/Hero";
+import Arrow from "@/components/ui/Arrow";
+import { featuredTreatments, practice } from "@/data/practice";
+import "@/styles/home.css";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Header />
+      <main id="main-content">
+        <Hero />
+        <section id="approach" className="approach-band" aria-labelledby="approach-title">
+          <div className="shell approach-inner">
+            <div><p className="eyebrow">01 / OUR APPROACH</p><h2 id="approach-title">Care with intention.</h2></div>
+            <p>Thoughtful conversations, clear information and an experience centered on the person behind every smile.</p>
+            <span className="approach-note">PERSONALIZED CARE<br/>PATIENT-FIRST DESIGN</span>
+          </div>
+        </section>
+        <section id="treatments" className="shell preview-section" aria-labelledby="treatments-title">
+          <div className="section-heading"><div><p className="eyebrow">02 / EXPLORE CARE</p><h2 id="treatments-title">Dentistry designed <em>around you.</em></h2></div><p>A preview of the treatment categories planned for the full Forma concept.</p></div>
+          <div className="treatment-preview-grid">
+            {featuredTreatments.map((item, index) => <article id={item.id} key={item.id} className="treatment-preview"><p className="eyebrow">0{index + 1} / CARE</p><h3>{item.name}</h3><p>{item.description}</p></article>)}
+          </div>
+        </section>
+        <section id="visit" className="shell visit-preview" aria-labelledby="visit-title">
+          <div className="visit-panel"><div><p className="eyebrow">YOUR FIRST VISIT</p><h2 id="visit-title">A healthier smile starts <em>with a conversation.</em></h2><p>This fictional practice is a website demonstration. The appointment experience will be added in a later stage; no appointments or patient details are accepted.</p></div><a href="#main-content" className="button button-outline">Back to top <Arrow direction="right" /></a></div>
+        </section>
       </main>
-    </div>
+      <footer className="shell stage-footer"><span>© {practice.name} · Website concept</span><span>Fictional practice. Illustrative content only.</span></footer>
+    </>
   );
 }
