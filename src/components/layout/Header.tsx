@@ -16,7 +16,7 @@ export default function Header() {
   }
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 901px)");
+    const desktop = window.matchMedia("(min-width: 1051px)");
     const onResize = () => {
       if (desktop.matches) setMobileOpen(false);
       else if (menu.current) menu.current.open = false;
@@ -59,6 +59,7 @@ export default function Header() {
               {featuredTreatments.map((item) => <a key={item.id} href={`#${item.id}`} onClick={closeMenus}>{item.name}</a>)}
             </div>
           </details>
+          <a href="#team" onClick={closeMenus}>Our team</a>
           <a href="#visit" onClick={closeMenus}>Patient information</a>
         </nav>
         <a href="#visit" className="button button-primary header-cta" onClick={closeMenus}>Book a visit <Arrow /></a>
@@ -69,6 +70,8 @@ export default function Header() {
           <a href="#approach" onClick={closeMenus}>Our approach <Arrow /></a>
           <a href="#treatments" onClick={closeMenus}>Treatments <Arrow /></a>
           {featuredTreatments.map((item) => <a className="mobile-sub-link" key={item.id} href={`#${item.id}`} onClick={closeMenus}>{item.name}</a>)}
+          <a href="#team" onClick={closeMenus}>Our team <Arrow /></a>
+          <a href="#studio" onClick={closeMenus}>Inside the studio <Arrow /></a>
           <a href="#visit" onClick={closeMenus}>Patient information <Arrow /></a>
           <a className="button button-primary" href="#visit" onClick={closeMenus}>Book a visit <Arrow /></a>
         </nav>

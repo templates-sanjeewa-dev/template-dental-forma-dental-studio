@@ -113,3 +113,6 @@
 }
 @media (min-width: 901px) { .mobile-navigation { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hero-copy,.hero-figure { animation: none; } }
+
+/* Four desktop links now need a slightly wider navigation breakpoint. */
+@media (min-width: 901px) and (max-width: 1050px) { .desktop-nav { display: none; } .header-cta { margin-left: auto; } .menu-toggle { display: flex; } .mobile-navigation { display: flex; flex-direction: column; padding-block: 12px 24px; border-top: 1px solid var(--line); } .mobile-navigation > a:not(.button) { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--primary); font-weight: 600; } .mobile-navigation > a.mobile-sub-link { padding-left: 17px; font-size: 14px; font-weight: 400; } .mobile-navigation .button { margin-top: 18px; } }
