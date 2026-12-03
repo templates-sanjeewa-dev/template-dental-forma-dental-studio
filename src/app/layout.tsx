@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { DM_Sans, Instrument_Serif } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 
-const sans = DM_Sans({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
-const serif = Instrument_Serif({ variable: "--font-serif", weight: "400", style: ["normal", "italic"], subsets: ["latin"], display: "swap" });
+const sans = Inter({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
+const heading = Manrope({ variable: "--font-heading", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Forma Dental Studio | Dentistry, thoughtfully reimagined", template: "%s | Forma Dental Studio" },
@@ -13,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  return <html lang="en-US" className={`${sans.variable} ${serif.variable}`}><body>{children}</body></html>;
+  return <html lang="en-US" className={`${sans.variable} ${heading.variable}`}><body>{children}</body></html>;
 }

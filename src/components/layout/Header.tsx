@@ -23,14 +23,13 @@ function Chevron() {
 
 export default function Header() {
   const header = useRef<HTMLElement>(null);
-  const mobile = useRef<HTMLDetailsElement>(null);
-
+  
   function closeMenus() {
     header.current?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach((item) => { item.open = false; });
   }
 
   useEffect(() => {
-    const breakpoint = window.matchMedia("(min-width: 1081px)");
+    const breakpoint = window.matchMedia("(width > 1080px)");
     const onResize = () => closeMenus();
     const onPointer = (event: PointerEvent) => {
       if (!(event.target instanceof Node)) return;
@@ -60,7 +59,7 @@ export default function Header() {
 
   return (
     <header className="site-header" ref={header}>
-      <div className="demo-strip"><div className="shell demo-strip-inner"><span>Website concept · Not a real dental practice</span><a href="#demo-notice">About this demo <span aria-hidden="true">↗</span></a></div></div>
+      <div className="demo-strip"><div className="shell demo-strip-inner"><span>Demo website · Not a real dental practice</span><a href="#demo-notice">About this demo <span aria-hidden="true">↗</span></a></div></div>
       <div className="shell header-inner">
         <Brand />
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -76,8 +75,8 @@ export default function Header() {
           <a href="#journal" onClick={closeMenus}>Journal</a>
         </nav>
         <div className="header-actions">
-          <a href="#visit" className="button button-primary header-cta" onClick={closeMenus}>Book a visit <Arrow /></a>
-          <details className="mobile-menu" ref={mobile}>
+          <a href="#visit" className="button button-primary header-cta" onClick={closeMenus}>Book an appointment <Arrow /></a>
+          <details className="mobile-menu">
             <summary className="menu-toggle" aria-label="Navigation menu"><span className="menu-lines" aria-hidden="true"><i/><i/></span><span className="menu-text">Menu</span></summary>
             <nav className="mobile-navigation" aria-label="Mobile navigation">
               <div className="mobile-group"><p>About</p>{practiceLinks.map((item) => <a href={item.href} key={item.href} onClick={closeMenus}>{item.label}</a>)}</div>

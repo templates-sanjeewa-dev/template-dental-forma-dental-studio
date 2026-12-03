@@ -4,7 +4,7 @@
 .patient-intro > p:not(.eyebrow),.insurance-intro > p:not(.eyebrow),.faq-intro > p:not(.eyebrow) { margin:24px 0; color:var(--muted); line-height:1.75; max-width:490px; }
 .patient-steps { list-style:none; margin:0; padding:0; border-top:1px solid #aebfd0; }
 .patient-steps li { display:grid; grid-template-columns:52px minmax(0,1fr); gap:20px; padding:25px 0; border-bottom:1px solid #aebfd0; }
-.patient-step-number { font-family:var(--font-serif),Georgia,serif; font-size:38px; line-height:1.05; color:var(--primary); }
+.patient-step-number { font-family:var(--font-heading),Arial,sans-serif; font-size:38px; line-height:1.05; color:var(--primary); }
 .patient-steps h3,.insurance-topics h3 { font-weight:500; font-size:clamp(20px,2.2vw,27px); line-height:1.2; letter-spacing:-.035em; }
 .patient-steps p,.insurance-topics article p { color:var(--muted); font-size:14px; line-height:1.7; margin-top:9px; }
 .insurance-panel { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(28px,6vw,88px); padding:clamp(28px,5vw,70px); background:white; border:1px solid var(--line); border-radius:4px; }
@@ -60,7 +60,7 @@ details[open] > summary .disclosure-plus { transform:rotate(45deg); }
 .footer-brand .brand { color:white; }
 .footer-brand .brand-word > span { color:#B9CDDF; }
 .footer-brand > p { margin:22px 0; color:#DCE5F0; font-size:20px; line-height:1.3; }
-.footer-brand > p em { font-size:28px; }
+.footer-brand > p em { font-size:20px; font-style:normal; }
 .footer-visit { display:inline-flex; align-items:center; gap:10px; font-size:13px; border-bottom:1px solid #829BB5; padding-bottom:6px; }
 .footer-navigation { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
 .footer-navigation h2,.footer-notice h2 { font-size:13px; color:white; font-weight:600; margin-bottom:15px; }

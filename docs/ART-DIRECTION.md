@@ -1,11 +1,12 @@
-# Forma art direction
+# Forma art direction — Contemporary Healthcare
 
-Stage 4 — homepage top-level refinement
+Approved reference direction: Lume Dental screenshots provided by the portfolio owner. Use their compact, approachable visual hierarchy as inspiration; do not reproduce their branding, imagery, copy or exact design.
 
-- Keep the selected sophisticated navy palette. White is the dominant canvas; pale blue is a supporting surface, not a default for every section.
-- Use the Forma wordmark with a small period and an F-dot favicon. Remove the generic tooth emblem.
-- Retain DM Sans and Instrument Serif, using the serif selectively for emphasis. Use plain, human-readable navigation labels and fewer visual flourishes.
-- Hero: one direct headline, one primary appointment action, a secondary treatment link, and a large, uninterrupted landscape clinic photograph. No artificial rating or clinical outcome claims.
-- Use photographs with consistent lighting and neutral tones, ideally from one practice or an approved shoot. The Stage 4 hero is a stock image by the photographer of an existing studio image, not proof that all photos depict the same clinic.
-- Keep the fictional practice disclosure visible. No live appointments, clinical claims, or patient data collection.
-- Stage 5 will consolidate and refine the lower homepage sections. Stage 6 will address remaining asset, accessibility and runtime checks.
+Stage 5 foundation:
+- Manrope variable font for confident, readable headings; Inter variable font for body text, navigation and controls. No serif display type.
+- Light gray-blue page canvas (#F0F3F6), white content surfaces, soft blue (#DCE5F0), a brighter feature accent (#A8D9EF), navy (#173451) and dark ink (#102337).
+- Retain original Forma wordmark/F-dot favicon. 30px panel radius, 20px card radius and pill controls, scaled at mobile breakpoints.
+- Hero uses a bold, concise heading, a human-centered portrait and two useful action tiles. Keep the photograph unobstructed and clearly illustrative.
+- No fabricated working hours, contact details, clinical outcomes, patient reviews or credentials. Keep the fictional practice disclosure visible. Appointment links lead to a demo preview only.
+- Stage 6: practice introduction, benefits, treatment cards, team and clinic experience. Stage 7: patient resources, appointment banners, journal, FAQs and footer. Stage 8: image rights/optimization, responsive, accessibility, performance and production verification.
+- Existing lower sections are preserved during Stage 5, with shared typography adapted. Their layout and copy will be recomposed in Stages 6–7.

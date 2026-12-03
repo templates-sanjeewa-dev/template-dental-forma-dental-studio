@@ -4,9 +4,9 @@ export const practice = {
   tagline: "Dentistry, thoughtfully reimagined.",
   isDemo: true,
   hero: {
-    image: "https://images.pexels.com/photos/6812479/pexels-photo-6812479.jpeg?auto=compress&cs=tinysrgb&w=1600",
-    alt: "Illustrative photograph of a contemporary dental treatment room with a dental chair and equipment",
-    source: "https://www.pexels.com/photo/photo-of-a-dental-chair-6812479/",
+    image: "https://images.pexels.com/photos/3762102/pexels-photo-3762102.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    alt: "Illustrative studio portrait of a smiling woman against a blue background",
+    source: "https://www.pexels.com/photo/smiling-woman-with-both-hands-on-her-face-3762102/",
   },
 } as const;
 
