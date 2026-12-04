@@ -2,19 +2,32 @@
   color-scheme: light;
   --paper:#F8F7F3; --white:#FFFFFF; --soft:#DFE8DE; --accent:#577D68; --feature:#DFE8DE; --primary:#193C32; --ink:#202622; --muted:#526058; --line:#D8DED6; --primary-hover:#285344;
   --shell:1440px; --gutter:clamp(20px,5.55vw,80px); --radius-panel:16px; --radius-card:12px; --radius-control:8px; --ease:cubic-bezier(.22,1,.36,1);
-  --space-section:clamp(56px,8vw,116px); --space-content:clamp(24px,4vw,48px);
+  /* Semantic visual tokens: keep the original brand accent for artwork. */
+  --accent-text:#466B55; --on-dark-accent:#C2D7C5; --on-dark-muted:#D6E4D8;
+  --control-border:#788A7F;
+  --type-label:.75rem; --type-caption:.8125rem; --type-ui:.875rem;
+  --type-body:1rem; --type-lead:clamp(1rem,1.5vw,1.25rem);
+  --type-display:clamp(2.75rem,5.2vw,4.75rem);
+  --type-page:clamp(2.5rem,5.2vw,4.5rem);
+  --type-section:clamp(2rem,4vw,3.5rem);
+  --type-card:clamp(1.25rem,2vw,1.625rem);
+  --weight-heading:650; --weight-control:600;
+  --tracking-display:-.055em; --tracking-heading:-.045em;
+  --space-section:clamp(56px,7.2vw,104px); --space-content:clamp(24px,4vw,48px);
+  --space-heading:clamp(20px,3vw,40px); --space-card:clamp(20px,2.5vw,32px);
+  --control-height:50px; --shadow-soft:0 12px 30px #193c3210;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--font-sans),Arial,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{font-family:var(--font-heading),Arial,sans-serif;line-height:1.15}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--font-sans),Arial,sans-serif;font-size:var(--type-body);line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-heading),Arial,sans-serif;font-weight:var(--weight-heading);line-height:1.15}
 h1,h2,h3,h4,p,figure{margin:0}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit}
 img{display:block}
 button,summary{cursor:pointer}
 ::selection{color:var(--primary);background:var(--soft)}
-:focus-visible{outline:3px solid #577D68;outline-offset:4px}
+:focus-visible{outline:3px solid var(--accent-text);outline-offset:4px}
 .shell{width:min(100%,var(--shell));margin-inline:auto;padding-inline:var(--gutter)}
 .skip-link{position:fixed;z-index:100;top:12px;left:12px;padding:12px 18px;background:white;transform:translateY(-150%)}
 .skip-link:focus{transform:none}

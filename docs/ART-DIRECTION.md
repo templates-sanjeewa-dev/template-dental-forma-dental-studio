@@ -38,3 +38,8 @@ Contact uses a photographic hero, practical three-column contact/location/hours 
 
 ## Commercial roadmap / Chat 8
 Appointment page has a balanced split hero with a dedicated responsive visit planner, accessible step indicators, review state, practical resource cards and patient service links. Production configurations use direct hosted scheduling handoffs rather than an artificial calendar. No availability or confirmation is invented. No new photography, dependencies or trackers.
+
+## Final polish — Chat 1: visual system
+Keep Manrope headings, Inter body, original forest/sage/ivory palette, photographic compositions and illustration geometry. The shared CSS variables now distinguish the decorative brand accent (#577D68) from the readable text accent (#466B55). The latter has contrast ratios of 5.61:1 on ivory, 6.01:1 on white and 4.79:1 on sage. Dark sections retain light sage text (#C2D7C5). A stronger border (#788A7F) identifies booking controls, without darkening decorative borders across the site.
+
+Typography uses named display, page, section, card, label, caption, UI, body and lead tokens; selected mobile heading ranges use rem endpoints and shared text sizing. The homepage and editorial pages share section spacing, and standard controls use the common radius/height. The demo notice is included. Small typography exceptions (wordmark lettering, compact progress indicators and other layout-specific styles) remain for responsive review. No global reset of image cropping, no new fonts or imagery, no route, dependency or interaction changes. Verify actual browser layout, zoom, contrast, photo delivery and responsive behavior in the next pass; this is source-level visual refinement, not a completed accessibility or rendering audit.

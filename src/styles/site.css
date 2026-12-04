@@ -8,21 +8,21 @@
 .site-nav-group[open] .site-chevron{transform:rotate(225deg);margin-bottom:0}
 .site-nav-panel{position:absolute;z-index:15;top:100%;left:-20px;min-width:235px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 12px 36px #193c3218}
 .site-nav-wide .site-nav-panel{left:var(--gutter);right:var(--gutter);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding:28px}
-.site-nav-panel p,.site-mobile-group>p{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#466b55;margin-bottom:8px}
+.site-nav-panel p,.site-mobile-group>p{font-size:var(--type-label);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-text);margin-bottom:8px}
 .site-nav-panel a{display:block;min-height:40px;padding:8px 0;white-space:normal}
-.site-nav-panel a:hover,.site-mobile-group a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.site-nav-panel a:hover,.site-mobile-group a:hover{color:var(--accent-text);text-decoration:underline;text-underline-offset:4px}
 .fh-mobile-menu nav{max-height:75dvh;overflow-y:auto}
 .site-mobile-group{border-bottom:1px solid var(--line);padding:12px 4px}
-.site-mobile-group a{display:block;min-height:44px;padding:10px 0;font-size:14px}
+.site-mobile-group a{display:block;min-height:44px;padding:10px 0;font-size:var(--type-ui)}
 .site-footer-legal{display:flex;flex-wrap:wrap;gap:12px 20px}
 .site-page-hero{padding:clamp(30px,5vw,72px) 0 clamp(50px,7vw,100px)}
-.site-breadcrumb{display:flex;flex-wrap:wrap;gap:9px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:clamp(28px,5vw,60px)}
+.site-breadcrumb{display:flex;flex-wrap:wrap;gap:9px;align-items:center;font-size:var(--type-caption);color:var(--muted);margin-bottom:clamp(28px,5vw,60px)}
 .site-breadcrumb a{text-decoration:underline;text-underline-offset:3px}
 .site-hero-columns{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,6vw,80px)}
 .site-hero-text{grid-template-columns:1fr;max-width:860px}
-.site-eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#466b55;margin-bottom:15px}
-.site-page h1{font-size:clamp(40px,5.2vw,76px);letter-spacing:-.055em;font-weight:650;line-height:1.08;text-wrap:balance}
-.site-lead{margin-top:22px;font-size:clamp(16px,1.5vw,20px);color:var(--muted);max-width:670px}
+.site-eyebrow{font-size:var(--type-label);letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--accent-text);margin-bottom:15px}
+.site-page h1{font-size:var(--type-page);letter-spacing:var(--tracking-display);font-weight:var(--weight-heading);line-height:1.08;text-wrap:balance}
+.site-lead{margin-top:22px;font-size:var(--type-lead);color:var(--muted);max-width:670px}
 .site-hero-photo{position:relative;aspect-ratio:1.25;overflow:hidden;border-radius:var(--radius-panel);background:var(--soft)}
 .site-hero-photo img{object-fit:cover;filter:saturate(.85)}
 .site-page-content{padding-bottom:clamp(55px,7vw,100px)}
@@ -36,14 +36,14 @@
 .site-link-card{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;color:var(--primary);transition:background .2s var(--ease),border-color .2s var(--ease)}
 .site-link-card:hover{background:var(--soft);border-color:#9eb3a2}
 .site-link-card strong{display:block;font-size:16px;font-weight:650;line-height:1.35}
-.site-link-card strong+span{display:block;color:var(--muted);font-size:13px;margin-top:8px}
+.site-link-card strong+span{display:block;color:var(--muted);font-size:var(--type-caption);margin-top:8px}
 .site-info-grid h3{font-size:18px;letter-spacing:-.02em;margin-bottom:8px}
-.site-info-grid p{font-size:14px}
+.site-info-grid p{font-size:var(--type-ui)}
 .site-page-cta{background:var(--primary);color:var(--paper);padding:clamp(42px,6vw,76px) 0}
 .site-page-cta .shell{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.site-page-cta .site-eyebrow{color:#C2D7C5}
+.site-page-cta .site-eyebrow{color:var(--on-dark-accent)}
 .site-page-cta .fh-button{flex-shrink:0}
-.site-page-cta :focus-visible{outline-color:#C2D7C5}
+.site-page-cta :focus-visible{outline-color:var(--on-dark-accent)}
 .site-page-content .fh-booking{max-width:550px;border:1px solid var(--line);box-shadow:none}
 .site-page-content .fh-booking p{margin-top:10px}
 .site-not-found{padding:90px 0}
