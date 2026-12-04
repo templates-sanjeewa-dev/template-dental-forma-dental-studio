@@ -23,7 +23,10 @@
 .forma-home .fh-section-head h2{max-width:680px}
 .forma-home .fh-treatment-grid{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);grid-template-rows:repeat(2,auto);align-items:stretch;gap:16px}
 .forma-home .fh-treatment{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:250px}
-.forma-home .fh-treatment:first-child{display:flex;grid-row:span 2}
+.forma-home .fh-treatment:first-child{display:flex;grid-row:span 2;background:transparent}
+/* Keep the dark fill on the copy only, so it cannot bleed through the photo edge. */
+.forma-home .fh-treatment:first-child .fh-treatment-photo-link{background:#DCE4DB}
+.forma-home .fh-treatment:first-child .fh-treatment-body{background:var(--primary)}
 .forma-home .fh-treatment-body{min-width:0;padding:clamp(15px,2vw,26px)}
 .forma-home .fh-treatment-body ul{list-style:none;padding:0;display:grid;gap:5px}
 .forma-home .fh-treatment-body li a{display:inline-block;font-size:var(--type-ui);text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px;line-height:1.5;padding-block:4px}
