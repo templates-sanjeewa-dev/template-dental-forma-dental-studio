@@ -3,8 +3,8 @@ import Link from "next/link";
 import { routes, treatmentHref } from "@/data/routes";
 import { homePhotos, carePrinciples, treatmentDetails } from "@/data/home-content";
 import { featuredTreatments } from "@/data/practice";
-import { firstVisitSteps, financingTopics, patientFaqs } from "@/data/patient-resources";
-import BookingPreview from "./BookingPreview";
+import { patientFaqs } from "@/data/patient-resources";
+import { site } from "@/config/site";
 
 type PhotoData = { image: string; alt: string };
 
@@ -38,23 +38,29 @@ export function Hero() {
   return <section className="fh-hero" aria-labelledby="hero-title">
     <div className="shell fh-hero-grid">
       <div className="fh-hero-copy">
-        <Label>General &amp; cosmetic dentistry</Label>
+        <Label>General, cosmetic &amp; restorative dentistry</Label>
         <h1 id="hero-title">Good dentistry.<br/>Better <em>experiences.</em></h1>
-        <p className="fh-hero-description">Personalized dental care in a space designed around you. Because taking care of your smile should feel good.</p>
+        <p className="fh-hero-description">From everyday check-ups to restoring your smile, discover thoughtful dental care centered on your comfort and long-term health.</p>
         <div className="fh-actions"><LinkButton href={routes.book}>Book your appointment</LinkButton><TextLink href={routes.treatments}>Explore our treatments</TextLink></div>
-        <div className="fh-hero-note"><span className="fh-note-icon"><Icon kind="heart"/></span><div><strong>Care that feels personal.</strong><p>Comfort, clarity and confidence at every step.</p></div></div>
+        <div className="fh-hero-note"><span className="fh-note-icon"><Icon kind="heart"/></span><div><strong>First time here?</strong><p><Link href={routes.newPatients}>Get ready for your first visit <span aria-hidden="true">↗</span></Link></p></div></div>
       </div>
       <figure className="fh-hero-art">
         <div className="fh-shape fh-shape-top" aria-hidden="true"/><div className="fh-shape fh-shape-bottom" aria-hidden="true"/>
-        <Photo photo={homePhotos.hero} className="fh-hero-photo" sizes="(max-width: 760px) 90vw, 48vw" priority/>
+        <Photo photo={homePhotos.hero} className="fh-hero-photo" sizes="(max-width: 760px) 86vw, (max-width: 1440px) 42vw, 580px" priority/>
         <svg className="fh-hero-mark" aria-hidden="true" viewBox="0 0 120 120" fill="none"><path d="M12 44a48 48 0 0 1 96 0v9H12z" fill="#DFE8DE"/><path d="M12 65h96a48 48 0 0 1-96 0Z" fill="#193C32"/><path d="M35 76q25 27 50 0" stroke="#F8F7F3" strokeWidth="3" strokeLinecap="round"/></svg>
       </figure>
     </div>
     <div className="shell"><div className="fh-trust">
-      {([{icon:"heart",title:"Comfort-first care",description:"A gentle, personal approach"},{icon:"calendar",title:"Simple appointments",description:"A clear path to your first visit"},{icon:"shield",title:"Clear treatment options",description:"Understand your care before deciding"}] as const).map(item=><div className="fh-trust-item" key={item.title}><Icon kind={item.icon}/><div><strong>{item.title}</strong><p>{item.description}</p></div></div>)}
+      {([{icon:"heart",title:"New patients",description:"Know what to expect",href:routes.newPatients},{icon:"wallet",title:"Insurance & financing",description:"Understand payment options",href:routes.insurance},{icon:"calendar",title:"Urgent dental care",description:"Find the right next step",href:routes.emergency}] as const).map(item=><Link href={item.href} className="fh-trust-item" key={item.title}><Icon kind={item.icon}/><div><strong>{item.title}</strong><p>{item.description}</p></div><span className="fh-trust-arrow"><Arrow diagonal/></span></Link>)}
     </div></div>
   </section>;
 }
+
+const treatmentServiceLinks = {
+  general: [{label:"Exams & cleanings",href:routes.exams},{label:"Preventive care",href:routes.general},{label:"Emergency dentistry",href:routes.emergency}],
+  cosmetic: [{label:"Teeth whitening",href:routes.whitening},{label:"Porcelain veneers",href:routes.veneers},{label:"Clear aligners",href:routes.aligners}],
+  restorative: [{label:"Restorative dentistry",href:routes.restorative},{label:"Crowns & bridges",href:routes.crowns},{label:"Dental implants",href:routes.implants}],
+} as const;
 
 export function Treatments() {
   return <section id="treatments" className="fh-section fh-white" aria-labelledby="treatments-title">
@@ -62,8 +68,8 @@ export function Treatments() {
       <div className="fh-section-head"><div><Label>01 / Our treatments</Label><h2 id="treatments-title">Care for every kind of smile.</h2></div><div><p>From everyday dental health to restoring your confidence, discover care built around your individual needs.</p><TextLink href={routes.treatments}>Explore all treatments</TextLink></div></div>
       <div className="fh-treatment-grid">
         {featuredTreatments.map((item,i)=><article id={item.id} className="fh-treatment" key={item.id}>
-          <Link className="fh-treatment-photo-link" href={treatmentHref[item.id]} aria-label={`Learn about ${item.name.toLowerCase()}`}><Photo photo={treatmentDetails[item.id].photo} className="fh-treatment-photo" sizes="(max-width: 760px) 90vw, 48vw"/><span className="fh-photo-arrow"><Arrow diagonal/></span></Link>
-          <div className="fh-treatment-body"><span className="fh-number">0{i+1}</span><h3>{item.name}</h3><p>{item.description}</p><ul>{treatmentDetails[item.id].services.map(s=><li key={s}>{s}</li>)}</ul><TextLink href={treatmentHref[item.id]}>Explore treatment</TextLink></div>
+          <Link className="fh-treatment-photo-link" href={treatmentHref[item.id]} aria-label={`Learn about ${item.name.toLowerCase()}`}><Photo photo={treatmentDetails[item.id].photo} className="fh-treatment-photo" sizes={i===0?"(max-width: 480px) 90vw, (max-width: 760px) 45vw, (max-width: 1440px) 46vw, 640px":"(max-width: 480px) 90vw, (max-width: 760px) 45vw, (max-width: 1440px) 22vw, 300px"}/><span className="fh-photo-arrow"><Arrow diagonal/></span></Link>
+          <div className="fh-treatment-body"><span className="fh-number">0{i+1}</span><h3>{item.name}</h3><p>{item.description}</p><ul>{treatmentServiceLinks[item.id].map(service=><li key={service.href}><Link href={service.href}>{service.label}</Link></li>)}</ul><TextLink href={treatmentHref[item.id]}>Explore care<span className="fh-visually-hidden">: {item.name}</span></TextLink></div>
         </article>)}
       </div>
       <p className="fh-small fh-treatment-disclaimer">Treatment suitability depends on an individual dental assessment.</p>
@@ -74,7 +80,7 @@ export function Treatments() {
 export function Approach() {
   return <section className="fh-section fh-dark" id="approach" aria-labelledby="approach-title">
     <div className="shell">
-      <div className="fh-approach-grid"><div className="fh-approach-copy"><Label>02 / The Forma difference</Label><h2 id="approach-title">Designed<br/>around <em>you.</em></h2><p>We believe great care begins with listening, understanding and making you feel at ease. Your questions matter, and your care should make sense to you.</p><TextLink href={routes.about}>Discover our approach</TextLink></div><figure className="fh-approach-art"><Photo photo={homePhotos.experience} className="fh-approach-photo"/></figure></div>
+      <div className="fh-approach-grid"><div className="fh-approach-copy"><Label>02 / The Forma difference</Label><h2 id="approach-title">Designed<br/>around <em>you.</em></h2><p>We believe great care begins with listening, understanding and making you feel at ease. Your questions matter, and your care should make sense to you.</p><TextLink href={routes.about}>Discover our approach</TextLink></div><figure className="fh-approach-art"><Photo photo={homePhotos.experience} className="fh-approach-photo" sizes="(max-width: 760px) 90vw, (max-width: 1440px) 46vw, 640px"/></figure></div>
       <div className="fh-principles" id="difference">{carePrinciples.map(item=><div key={item.number}><span>{item.number}</span><h3>{item.title}</h3><p>{item.text}</p></div>)}</div>
     </div>
   </section>;
@@ -88,37 +94,43 @@ export function Team() {
 }
 
 export function PatientGuide() {
-  const resources = [{id:"first-visit",icon:"calendar",title:"Your first appointment",description:"Know what to expect before you arrive.",topics:firstVisitSteps.map(x=>({title:x.title,description:x.description}))},{id:"insurance",icon:"wallet",title:"Insurance & financing",description:"Understand payment and coverage options.",topics:financingTopics},{id:"patient-info",icon:"file",title:"Patient information",description:"Prepare questions and make informed choices.",topics:[{title:"Plan ahead",description:"Ask your chosen practice what information to bring. Discuss any accessibility, comfort or communication needs before your visit."},{title:"Your information",description:"Bring any requested records securely to your chosen practice. Keep personal and medical information private."}]}] as const;
+  const resources = [
+    {id:"first-visit",icon:"calendar",title:"Your first appointment",description:"What to bring, what to expect and how to prepare.",href:routes.newPatients},
+    {id:"insurance",icon:"wallet",title:"Insurance & financing",description:"Explore coverage, estimates and payment arrangements.",href:routes.insurance},
+    {id:"patient-info",icon:"file",title:"Patient resources",description:"Find practical information for your ongoing care.",href:routes.resources},
+  ] as const;
   return <section className="fh-section fh-sage" id="new-patients" aria-labelledby="patient-title"><div className="shell fh-patient-grid">
-    <div className="fh-patient-intro"><Label>04 / Your first visit</Label><h2 id="patient-title">Your first visit, made simpler.</h2><p>Everything you need to feel prepared, comfortable and confident before your first appointment.</p><LinkButton href={routes.newPatients}>Plan your first visit</LinkButton></div>
-    <div className="fh-resources">{resources.map(resource=><details key={resource.id} id={resource.id} className="fh-resource"><summary><span className="fh-resource-icon"><Icon kind={resource.icon}/></span><span className="fh-resource-text"><strong>{resource.title}</strong><span>{resource.description}</span></span><span className="fh-plus" aria-hidden="true"/></summary><div className="fh-resource-content">{resource.topics.map(topic=><div key={topic.title}><h3>{topic.title}</h3><p>{topic.description}</p></div>)}</div></details>)}</div>
+    <div className="fh-patient-intro"><Label>04 / Your first visit</Label><h2 id="patient-title">Your first visit, made simpler.</h2><p>Everything you need to feel prepared, comfortable and confident before your first appointment.</p><LinkButton href={routes.book}>Plan your visit</LinkButton></div>
+    <div className="fh-resources">{resources.map(resource=><Link key={resource.id} id={resource.id} href={resource.href} className="fh-resource fh-resource-link"><span className="fh-resource-icon"><Icon kind={resource.icon}/></span><span className="fh-resource-text"><strong>{resource.title}</strong><span>{resource.description}</span></span><Arrow diagonal/></Link>)}</div>
   </div></section>;
 }
 
 export function Studio() {
   return <section className="fh-section" id="studio" aria-labelledby="studio-title"><div className="shell">
-    <div className="fh-section-head"><div><Label>05 / The studio</Label><h2 id="studio-title">A space to feel at ease.</h2></div><div><p>A calmer environment, thoughtful details and modern dental care. A different way to imagine a visit to the dentist.</p></div></div>
-    <figure className="fh-studio-gallery"><Photo photo={homePhotos.welcome} className="fh-studio-main" sizes="(max-width: 760px) 95vw, 75vw"/><div className="fh-studio-side"><Photo photo={homePhotos.studio} className="fh-studio-detail" sizes="(max-width: 760px) 45vw, 25vw"/><Photo photo={homePhotos.studioDetail} className="fh-studio-detail" sizes="(max-width: 760px) 45vw, 25vw"/></div></figure><div className="fh-studio-note"><span>01 / A calmer environment</span><span>02 / Modern treatment spaces</span><span>03 / Thoughtful details</span></div>
+    <div className="fh-section-head"><div><Label>05 / The studio</Label><h2 id="studio-title">A space to feel at ease.</h2></div><div><p>A calmer environment, thoughtful details and modern dental care. See the spaces that inspire a more comfortable dental experience.</p><TextLink href={routes.studio}>Explore the studio</TextLink></div></div>
+    <figure className="fh-studio-gallery"><Photo photo={homePhotos.welcome} className="fh-studio-main" sizes="(max-width: 760px) 90vw, (max-width: 1440px) 62vw, 880px"/><div className="fh-studio-side"><Photo photo={homePhotos.studio} className="fh-studio-detail" sizes="(max-width: 760px) 45vw, 25vw"/><Photo photo={homePhotos.studioDetail} className="fh-studio-detail" sizes="(max-width: 760px) 45vw, 25vw"/></div></figure><div className="fh-studio-note"><span>01 / A calmer environment</span><span>02 / Modern treatment spaces</span><span>03 / Thoughtful details</span></div>
   </div></section>;
 }
 
 export function Stories() {
   return <section className="fh-section fh-white fh-stories" aria-labelledby="stories-title"><div className="shell fh-stories-grid">
     <div className="fh-story-symbol" aria-hidden="true"><svg viewBox="0 0 160 160" fill="none"><path d="M12 65a68 68 0 0 1 136 0v8H12Z" fill="#DFE8DE"/><path d="M12 87h136a68 68 0 0 1-136 0Z" fill="#193C32"/><path d="M48 101q32 32 64 0" stroke="#F8F7F3" strokeWidth="4" strokeLinecap="round"/></svg></div>
-    <div className="fh-story-copy"><Label>06 / The patient experience</Label><h2 id="stories-title">More confidence.<br/><em>Less uncertainty.</em></h2><p>Good dental care is about more than treatment. It is about knowing your options, feeling heard and having the time to make decisions that are right for you.</p><TextLink href={routes.newPatients}>Prepare for your visit</TextLink></div>
+    <div className="fh-story-copy"><Label>06 / The patient experience</Label><h2 id="stories-title">More confidence.<br/><em>Less uncertainty.</em></h2><p>Good dental care is about more than treatment. It is about knowing your options, feeling heard and having the time to make decisions that are right for you.</p><TextLink href={routes.resources}>Explore patient resources</TextLink></div>
   </div></section>;
 }
 
 export function Questions() {
   return <section className="fh-section" id="faq" aria-labelledby="faq-title"><div className="shell fh-faq-grid">
-    <div><Label>07 / Common questions</Label><h2 id="faq-title">Good questions. Clear answers.</h2><p>Helpful information for making informed decisions about your dental care.</p><TextLink href={routes.book}>Explore the appointment process</TextLink></div>
+    <div><Label>07 / Common questions</Label><h2 id="faq-title">Good questions. Clear answers.</h2><p>Helpful information for making informed decisions about your dental care.</p><TextLink href={routes.resources}>More patient information</TextLink></div>
     <div className="fh-faq-list">{patientFaqs.map(([question,answer])=><details className="fh-faq-item" key={question}><summary>{question}<span className="fh-plus" aria-hidden="true"/></summary><p>{answer}</p></details>)}</div>
   </div></section>;
 }
 
 export function Appointment() {
-  return <section className="fh-appointment fh-dark" id="visit" aria-labelledby="appointment-title"><div className="shell fh-appointment-grid">
-    <div className="fh-appointment-copy"><Label>Your smile. Your journey.</Label><h2 id="appointment-title">Something to<br/><em>smile about.</em></h2><p>A better dental experience begins with a conversation.</p><LinkButton href="#booking-preview" light>Plan your visit</LinkButton><Photo photo={homePhotos.closing} className="fh-closing-photo" sizes="(max-width: 760px) 90vw, 46vw"/></div>
-    <BookingPreview/>
+  return <section className="fh-appointment fh-dark" id="visit" aria-labelledby="appointment-title"><div className="shell">
+    <div className="fh-closing-banner">
+      <div className="fh-appointment-copy"><Label>Your smile. Your journey.</Label><h2 id="appointment-title">Something to<br/><em>smile about.</em></h2><p>A better dental experience begins with a conversation. Find the next step that feels right for you.</p><div className="fh-closing-actions"><LinkButton href={routes.book} light>Book a visit</LinkButton><TextLink href={routes.contact}>Contact the practice</TextLink></div>{site.contact.phone&&<a className="fh-closing-phone" href={"tel:"+site.contact.phone}>Call {site.contact.phone}</a>}</div>
+      <Photo photo={homePhotos.closing} className="fh-closing-photo" sizes="(max-width: 760px) 90vw, (max-width: 1440px) 44vw, 620px"/>
+    </div>
   </div></section>;
 }

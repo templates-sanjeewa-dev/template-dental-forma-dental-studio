@@ -20,3 +20,6 @@ December 2026 homepage redesign. The OneForma reference informs editorial compos
 - Replace testimonial placeholder with original patient-care content; no fabricated reviews, credentials, names or claims.
 - Use an arched hero portrait, abstract smile mark, asymmetric treatment cards, team feature, wider studio composition, and photographic closing section. Existing fonts and palette retained. Use CSS motion with reduced-motion support, no scroll hijacking.
 - Replace branded reception imagery and inconsistent portraits with selected stock photography. Browser rendering, cropping and rights still need verification.
+
+## Commercial roadmap / Chat 2
+Homepage refinement: improve desktop hero proportions, compact section spacing and mobile treatment layout. The three quick links lead to new patient, insurance and emergency pages. Every listed treatment links to its dedicated route. Patient information links directly to the dedicated pages, studio has a clear link, and the final CTA is a photographic banner leading to /book and /contact. Appointment interaction remains on /book only. The footer disclosure and noindex remain. Shared internal page layout and the core palette/fonts are unchanged. Homepage refinements are scoped in home-final.css. Stock assets remain provisional; no invented credentials, reviews or contact details.

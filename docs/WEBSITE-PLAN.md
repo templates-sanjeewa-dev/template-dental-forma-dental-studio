@@ -32,3 +32,8 @@ Optional future routes: verified patient reviews, gallery, memberships, addition
 
 ## Verification and launch gates
 Run npm ci, npm run lint, npx tsc --noEmit and npm run build in a local environment with dependencies installed. Test all registered routes, unknown slugs, keyboard/mobile menus, back/forward navigation, no horizontal overflow, image rendering, booking preview and privacy disclosures. Before real launch: verified content and photos, approved clinical/legal copy, integration privacy review and applicable agreements, accessibility and performance testing, domain and indexing approval.
+
+## Implementation status
+- Chat 1: route registry, shared navigation/layout, content models and initial pages established on dev.
+- Chat 2: homepage cross-page journeys, image-source review, responsive spacing/crops and final CTA implemented. Booking preference UI is centralized at /book; no patient data collection. Browser rendering, image delivery, lint/typecheck and production build remain verification gates. No dependencies changed.
+- Next: Chat 3 — bespoke About, Team and Studio pages, verified provider profile architecture.

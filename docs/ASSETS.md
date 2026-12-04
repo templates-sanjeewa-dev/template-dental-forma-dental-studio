@@ -28,3 +28,10 @@ The hero now uses the existing natural smiling portrait (4554000); the treatment
 - [Consultation](https://www.pexels.com/photo/cheerful-young-female-dentist-discussing-tooth-structure-with-client-3845757/)
 - [Studio interior](https://www.pexels.com/photo/a-dental-equipment-in-the-clinic-6812453/) replaces reception showing third-party branding.
 These are stock references, not original Forma photographs or actual team members. Source listings were checked; image rendering and commercial releases remain to be checked. Disclosure is consolidated in the footer.
+
+## Commercial roadmap / Chat 2 — active homepage photography
+The existing hero (7622735), cosmetic portrait (16459028), team (37458081), closing portrait (5885674), main interior (6812453), secondary interior (6812480) and dental model (4269700) have matching Pexels source listings. The following replacements use confirmed source listings:
+- General care: https://www.pexels.com/photo/woman-having-dental-check-up-3845657/
+- Approach: https://www.pexels.com/photo/a-dental-doctor-explaining-teeth-4269685/
+- Studio detail: https://www.pexels.com/photo/close-up-shot-of-a-dental-equipment-6812478/
+The three new IDs are explicitly allowlisted. Responsive Next Image sizes and image crop styling are defined for each composition. No image binaries are downloaded or localized in this session: network access to the image host was unavailable in the execution environment. Source listings are not confirmation of live image delivery, crop suitability, or commercial releases. Verify actual browser rendering and replace illustrative photos with client-approved imagery before commercial launch.
