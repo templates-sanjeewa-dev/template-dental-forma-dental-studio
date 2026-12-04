@@ -1,0 +1,133 @@
+/* Stage 3 — scoped editorial layouts for About, Team, Studio and provider/role details. */
+.practice-page{--practice-space:clamp(54px,7vw,104px);color:var(--ink)}
+.practice-page :is(h1,h2,h3){font-weight:650;letter-spacing:-.045em}
+.practice-page h1{font-size:clamp(42px,5.65vw,82px);line-height:1.07;letter-spacing:-.065em;text-wrap:balance}
+.practice-page h1 em{font-style:normal;color:var(--accent)}
+.practice-page h2{font-size:clamp(32px,4vw,57px);line-height:1.13;text-wrap:balance}
+.practice-page h3{font-size:clamp(19px,2vw,27px);line-height:1.25}
+.practice-page p:not(.practice-label){color:var(--muted);line-height:1.65}
+.practice-page .practice-lead{font-size:clamp(16px,1.55vw,20px);max-width:650px;margin-top:22px}
+.practice-hero{padding:clamp(28px,4vw,56px) 0 var(--practice-space)}
+.practice-breadcrumb{margin-bottom:clamp(32px,4.5vw,65px)}
+.practice-label{display:flex;align-items:center;gap:9px;color:#466b55;text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:.1em;margin-bottom:17px;line-height:1.45}
+.practice-label>span{width:7px;height:7px;flex-shrink:0;border-radius:50%;background:currentColor}
+.practice-page .fh-button{margin-top:25px;max-width:100%}
+.practice-photo{position:relative;min-width:0;aspect-ratio:1.4;overflow:hidden;background:var(--soft);border-radius:var(--radius-panel)}
+.practice-photo img{object-fit:cover;object-position:center;filter:saturate(.86)}
+.practice-text-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--primary);font-size:14px;font-weight:650;margin-top:12px;width:fit-content;max-width:100%}
+.practice-text-link svg,.practice-page .fh-button svg{flex-shrink:0}
+.practice-text-link:hover{text-decoration:underline;text-underline-offset:4px}
+.practice-about-hero,.practice-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(25px,6vw,84px)}
+.practice-about-art{position:relative;isolation:isolate;padding:12px 25px 24px 0}
+.practice-about-art::before{content:"";position:absolute;inset:0 0 0 24%;background:var(--soft);border-radius:48% 48% 14px 14px;z-index:-1}
+.practice-about-photo{aspect-ratio:1.05;border-radius:120px 14px 14px 14px}
+.practice-about-mark{position:absolute;right:0;bottom:0;width:clamp(75px,9vw,126px);height:auto}
+.practice-manifesto{background:var(--soft);padding-block:clamp(38px,6vw,82px)}
+.practice-manifesto-grid{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:24px}
+.practice-manifesto-grid .practice-label{align-self:start;margin-top:8px}
+.practice-manifesto h2{max-width:780px}
+.practice-manifesto p:not(.practice-label){max-width:720px;margin-top:18px}
+.practice-section{padding-block:var(--practice-space)}
+.practice-white{background:var(--white)}
+.practice-sage{background:var(--soft)}
+.practice-dark{background:var(--primary);color:var(--paper)}
+.practice-dark p:not(.practice-label){color:#D6E4D8}
+.practice-dark .practice-label,.practice-dark .practice-text-link{color:#C2D7C5}
+.practice-dark :focus-visible,.practice-closing :focus-visible{outline-color:#C2D7C5}
+.practice-heading{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:end;gap:clamp(20px,5vw,70px);margin-bottom:clamp(26px,4vw,50px)}
+.practice-heading>p{max-width:430px;justify-self:end}
+.practice-principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.practice-principles article{padding:25px clamp(12px,2vw,28px);min-width:0}
+.practice-principles article:first-child{padding-left:0}
+.practice-principles article+article{border-left:1px solid var(--line)}
+.practice-principles article>span,.practice-index{font-size:12px;font-weight:650;color:#466b55;letter-spacing:.06em}
+.practice-principles h3{margin:10px 0}
+.practice-principles p:not(.practice-label){font-size:14px}
+.practice-principles-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.practice-round-photo{aspect-ratio:1.25;border-radius:100px 14px 14px 14px}
+.practice-split>div:not(.practice-photo)>p:not(.practice-label){margin-top:18px}
+.practice-step-list{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid #527464}
+.practice-step-list li{display:flex;gap:14px;align-items:start;border-bottom:1px solid #527464;padding:14px 0}
+.practice-step-list li>span{color:#C2D7C5;font-size:12px;padding-top:3px}
+.practice-step-list strong{font-size:15px;font-weight:650}
+.practice-step-list p{font-size:13px;margin-top:3px}
+.practice-explore-grid,.practice-provider-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.practice-explore-grid .practice-photo{aspect-ratio:1.55}
+.practice-explore-grid h3,.practice-provider-grid h3{margin-top:18px}
+.practice-provider-grid p{margin-top:6px}
+.practice-provider-grid .practice-photo{aspect-ratio:4/4.4}
+.practice-team-intro{text-align:center;max-width:940px;margin:0 auto clamp(30px,5vw,62px)}
+.practice-team-intro .practice-label{justify-content:center}
+.practice-team-intro .practice-lead{margin-inline:auto}
+.practice-team-banner{aspect-ratio:2.45;border-radius:18px}
+.practice-team-banner img{object-position:center 38%}
+.practice-role-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.practice-role-card{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);padding:clamp(22px,3.3vw,44px);border-radius:16px;min-width:0;display:flex;flex-direction:column;align-items:start}
+.practice-role-card:nth-child(2){background:#e9e5dc}
+.practice-role-card h3{margin:12px 0 9px}
+.practice-role-card p:not(.practice-label){font-size:15px;max-width:370px}
+.practice-role-art{display:grid;place-items:center;height:130px;width:100%;margin-bottom:22px}
+.practice-role-art svg{width:120px;height:120px}
+.practice-role-card .practice-text-link{margin-top:auto;padding-top:12px}
+.practice-check-list{padding:0;margin:22px 0 0;list-style:none}
+.practice-check-list li{padding:10px 0 10px 23px;border-top:1px solid #bfcfbe;position:relative;color:var(--primary);font-size:15px}
+.practice-check-list li::before{content:"";width:6px;height:6px;position:absolute;left:3px;top:20px;background:var(--accent);border-radius:50%}
+.practice-check-list li:last-child{border-bottom:1px solid #bfcfbe}
+.practice-role-feature{aspect-ratio:1.3;background:var(--soft);border-radius:120px 14px 14px 14px;display:grid;place-items:center}
+.practice-role-feature svg{width:45%;max-width:220px}
+.practice-provider-photo{aspect-ratio:4/4.4;max-width:500px;justify-self:end;width:100%}
+.practice-profile-text{max-width:850px}
+.practice-profile-block+.practice-profile-block{margin-top:24px}
+.practice-profile-block ul{padding-left:20px;color:var(--muted)}
+.practice-studio-heading{margin-bottom:30px}
+.practice-studio-heading .practice-lead{margin:0}
+.practice-studio-banner{aspect-ratio:2.35;border-radius:16px}
+.practice-caption-line{display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:12px;margin-top:13px}
+.practice-studio-story .practice-round-photo{border-radius:14px 100px 14px 14px}
+.practice-studio-gallery{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(16px,3vw,38px);align-items:start}
+.practice-studio-gallery figure+figure{margin-top:clamp(0px,5vw,65px)}
+.practice-studio-gallery figure:first-child .practice-photo{aspect-ratio:1.13}
+.practice-studio-gallery figure:last-child .practice-photo{aspect-ratio:1.2}
+.practice-studio-gallery figcaption{display:grid;gap:5px;margin-top:14px}
+.practice-studio-gallery figcaption strong{font-size:17px;color:var(--primary);font-weight:650}
+.practice-studio-gallery figcaption span{font-size:13px;color:var(--muted)}
+.practice-visit-list{border-top:1px solid var(--line)}
+.practice-visit-list article{padding:20px 0;border-bottom:1px solid var(--line)}
+.practice-visit-list h3{font-size:20px;margin-bottom:7px}
+.practice-visit-list p{font-size:14px}
+.practice-closing{padding-block:clamp(28px,4vw,56px)}
+.practice-closing-inner{background:var(--primary);color:var(--paper);border-radius:18px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr);align-items:center;gap:26px;padding:clamp(28px,5vw,68px)}
+.practice-closing .practice-label,.practice-closing .practice-text-link{color:#C2D7C5}
+.practice-closing p:not(.practice-label){color:#D6E4D8;margin-top:15px;max-width:600px}
+.practice-closing-actions{display:flex;flex-direction:column;align-items:start;justify-self:end}
+.practice-closing-actions .fh-button{margin-top:0}
+@media(max-width:900px){.practice-principles{grid-template-columns:repeat(2,minmax(0,1fr))}.practice-principles article{padding:20px 16px}.practice-principles article:nth-child(odd){border-left:0;padding-left:0}.practice-principles article:nth-child(n+3){border-top:1px solid var(--line)}.practice-principles-three article:last-child{grid-column:1/-1}}
+@media(max-width:760px){
+.practice-about-hero,.practice-split,.practice-heading,.practice-manifesto-grid,.practice-closing-inner{grid-template-columns:1fr;gap:24px}
+.practice-heading>p{justify-self:start}
+.practice-page h1{font-size:clamp(38px,8.5vw,62px)}
+.practice-page .practice-lead{margin-top:17px}
+.practice-about-art{max-width:540px;width:100%;margin-inline:auto}
+.practice-about-photo{border-top-left-radius:80px}
+.practice-team-banner{aspect-ratio:1.5}
+.practice-studio-banner{aspect-ratio:1.55}
+.practice-team-intro{text-align:left;margin-bottom:25px}
+.practice-team-intro .practice-label{justify-content:start}
+.practice-team-intro .practice-lead{margin-inline:0}
+.practice-round-photo{border-top-left-radius:60px}
+.practice-dark .practice-split>div:first-child{order:2}
+.practice-role-feature{max-width:460px}
+.practice-closing-actions{justify-self:start}
+.practice-studio-gallery figure+figure{margin-top:0}
+}
+@media(max-width:480px){
+.practice-role-grid,.practice-explore-grid,.practice-provider-grid,.practice-studio-gallery{grid-template-columns:1fr;gap:25px}
+.practice-role-art{height:100px;margin-bottom:15px}
+.practice-role-art svg{width:90px;height:90px}
+.practice-principles article{padding:18px 12px}
+.practice-principles h3{font-size:19px}
+.practice-principles p:not(.practice-label){font-size:13px}
+.practice-studio-gallery figure:first-child .practice-photo,.practice-studio-gallery figure:last-child .practice-photo{aspect-ratio:1.45}
+.practice-caption-line{font-size:11px;flex-wrap:wrap}
+.practice-closing-inner{border-radius:14px}
+}

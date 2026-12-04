@@ -18,14 +18,14 @@ Independent US general, cosmetic and restorative dental practices. Independent d
 12. Browser/device/build testing, deployment and handover.
 
 ## Route map
-Home /; About /about; Team /team; individual provider /team/[slug] (reserved until verified profile content exists); Studio /studio; Treatments /treatments; nine treatment slugs under /treatments/[slug]; Emergency /emergency; New Patients /new-patients; Insurance /insurance-financing; Resources /patient-resources; Contact /contact; Book /book; Journal /journal and /journal/[slug]; Privacy /privacy; Accessibility /accessibility; custom 404.
+Home /; About /about; Team /team; individual provider /team/[slug] (supports verified profiles; role pages available for the portfolio); Studio /studio; Treatments /treatments; nine treatment slugs under /treatments/[slug]; Emergency /emergency; New Patients /new-patients; Insurance /insurance-financing; Resources /patient-resources; Contact /contact; Book /book; Journal /journal and /journal/[slug]; Privacy /privacy; Accessibility /accessibility; custom 404.
 Optional future routes: verified patient reviews, gallery, memberships, additional locations and treatments.
 
 ## Architecture decisions
 - Root layout owns header, footer, skip link and main landmark. Homepage remains a composition of existing sections; no duplicated shell.
 - src/config/site.ts contains public practice identity, nullable contact and external integration settings. No real client details or credentials yet. Keep noindex hard-coded until launch review.
 - src/data/routes.ts owns navigation and stable URLs. src/data/treatments.ts supplies typed treatment entries; existing journal content supplies static article slugs. Unknown dynamic slugs use notFound().
-- src/data/team.ts defines verified dentist content contract. No named dentist profiles or dummy dynamic routes generated until content exists (avoids fabricating staff and empty static params with Cache Components).
+- src/data/team.ts defines verified dentist content contract. Verified named profiles are intentionally empty; the dynamic team route uses useful role entries for static parameters and supports verified providers when supplied.
 - src/components/pages/PageLayout.tsx provides accessible breadcrumb, page hero, content sections, link/info cards and optional CTA. Shared design in src/styles/site.css; existing homepage CSS preserved.
 - Current internal routes are first-pass useful foundation pages, not finished bespoke designs or approved clinical/legal content.
 - No dependency upgrades, CMS, database, live booking, payment, patient-data collection or analytics in stage 1.
@@ -36,4 +36,5 @@ Run npm ci, npm run lint, npx tsc --noEmit and npm run build in a local environm
 ## Implementation status
 - Chat 1: route registry, shared navigation/layout, content models and initial pages established on dev.
 - Chat 2: homepage cross-page journeys, image-source review, responsive spacing/crops and final CTA implemented. Booking preference UI is centralized at /book; no patient data collection. Browser rendering, image delivery, lint/typecheck and production build remain verification gates. No dependencies changed.
-- Next: Chat 3 — bespoke About, Team and Studio pages, verified provider profile architecture.
+- Chat 3: bespoke About, Team and Studio editorial pages; dynamic team detail route with two non-person role pages and verified provider profile rendering. Scoped shared practice styles and client onboarding guidance. No new dependencies or images.
+- Next: Chat 4 — treatment system and flexible service detail layouts.

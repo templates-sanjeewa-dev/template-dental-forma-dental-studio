@@ -35,3 +35,6 @@ The existing hero (7622735), cosmetic portrait (16459028), team (37458081), clos
 - Approach: https://www.pexels.com/photo/a-dental-doctor-explaining-teeth-4269685/
 - Studio detail: https://www.pexels.com/photo/close-up-shot-of-a-dental-equipment-6812478/
 The three new IDs are explicitly allowlisted. Responsive Next Image sizes and image crop styling are defined for each composition. No image binaries are downloaded or localized in this session: network access to the image host was unavailable in the execution environment. Source listings are not confirmation of live image delivery, crop suitability, or commercial releases. Verify actual browser rendering and replace illustrative photos with client-approved imagery before commercial launch.
+
+## Chat 3 — practice pages
+Reuse existing catalog images for About, Team and Studio. No new remote asset IDs, downloads or licenses asserted. Group photography is illustrative, not a verified provider roster, and role detail pages use original CSS/SVG geometry instead of stock headshots. When verified profiles are supplied, use consented provider portraits in public/ or explicitly approved image sources. Existing image delivery/crop and rights review remains outstanding.
