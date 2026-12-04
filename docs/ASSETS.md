@@ -51,3 +51,6 @@ Selected Pexels listings for treatment-specific imagery (no downloaded binaries)
 - A close-up of an illustrative dental implant model: https://www.pexels.com/photo/close-up-shot-of-dental-implant-model-6502306/
 - Gloved hands holding a tooth shade guide: https://www.pexels.com/photo/close-up-photo-of-a-tooth-shade-guide-5355904/
 - An illustrative dental implant model: https://www.pexels.com/photo/close-up-shot-of-dental-implant-model-6502343/
+
+## Chat 6 — patient pages
+New Patients reuses existing general-care and consultation stock references. Insurance and Patient Resources use original typographic/CSS/SVG brand compositions rather than additional remote images. No new photo IDs or external assets. Existing image permissions and browser validation remain outstanding.

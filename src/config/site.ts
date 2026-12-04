@@ -7,6 +7,11 @@ export type PracticeDetails = {
   description: string;
   isDemo: boolean;
   contact: { phone: string | null; address: string | null; hours: readonly { day: string; hours: string }[] };
+  financial: {
+    insuranceNetworks: readonly { name:string; note?:string }[];
+    paymentMethods: readonly string[];
+    financingOptions: readonly { name:string; description:string; url?:string }[];
+  };
   integrations: { booking: string | null; patientPortal: string | null; forms: string | null; payment: string | null };
 };
 
@@ -18,5 +23,6 @@ export const site: PracticeDetails = {
   description: "Thoughtful, patient-centered general and cosmetic dentistry.",
   isDemo: true,
   contact: { phone: null, address: null, hours: [] },
+  financial: { insuranceNetworks: [], paymentMethods: [], financingOptions: [] },
   integrations: { booking: null, patientPortal: null, forms: null, payment: null },
 };

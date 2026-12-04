@@ -29,3 +29,6 @@ Distinct practice pages use shared PracticeEditorial primitives and practice.css
 
 ## Commercial roadmap / Chat 4
 Treatment index uses a split editorial hero, category jump links and three image-led care categories with accessible service rows. The reusable detail page uses a photographic hero, desktop sticky contents navigation that becomes inline on mobile, section-based editorial reading flow, process steps, native FAQ disclosures, related service cards, urgent-care guidance and appointment CTA. Optional content sections only render when supplied. Existing practice palette and primitives are reused. The template does not imply treatment availability, outcomes, pricing or real booking. Current shared photos are provisional.
+
+## Commercial roadmap / Chat 6
+Patient pages have complementary compositions: the new-patient photography-led hero and interactive preparation checklist, the insurance page's original typographic finance graphic and structured terminology grid, and the patient resource hub's branded geometric hero and service cards. Native FAQ disclosures, direct links, responsive layouts, clear financial information and closing actions reuse the established design system. Scoped styling in patients.css. Existing images reused; no fabricated insurance logos or promotional financing claims.
