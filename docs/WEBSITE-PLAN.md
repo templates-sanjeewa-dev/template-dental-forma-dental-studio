@@ -43,3 +43,6 @@ Run npm ci, npm run lint, npx tsc --noEmit and npm run build in a local environm
 - Chat 7: editorial contact and emergency pages; centralized public contact, hours, directions, parking, accessibility and urgent-care settings; normalized click-to-call and email links, external directions on demand, explicit medical emergency guidance and nine FAQs. No invented clinic contact data or urgent-care availability, no embedded map, no forms or dependency changes.
 - Chat 8: dedicated editorial appointment page, three-step local visit planner for portfolio, hosted scheduling/request handoff with new/existing patient destinations, centrally gated patient forms/portal/payment and financing links, exact HTTPS origin allowlist, no-referrer handoff and client onboarding. No real service connected; no backend, patient data, fabricated availability or dependency changes.
 - Next: Chat 9 — journal and educational content.
+
+## Portfolio preview scope
+The public demo intentionally limits secondary pages using the existing `site.isDemo` flag. Full page implementations remain available for a real practice. See [DEMO-SCOPE.md](DEMO-SCOPE.md) for route coverage, restoration and acceptance checks.

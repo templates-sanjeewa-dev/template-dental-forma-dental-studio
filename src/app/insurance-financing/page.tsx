@@ -1,3 +1,4 @@
+import DemoNotice, { demoNoticeDescription } from "@/components/pages/DemoNotice";
 import type { Metadata } from "next";
 import { PracticePage, PracticeBreadcrumb, PracticeLabel, PracticeLink, PracticeClosing } from "@/components/pages/PracticeEditorial";
 import { PatientIcon, PatientFaqs, ServiceAccess } from "@/components/patients/PatientEditorial";
@@ -7,9 +8,10 @@ import { site } from "@/config/site";
 import { financingDestination } from "@/lib/patient-services";
 import { routes } from "@/data/routes";
 
-export const metadata:Metadata={title:"Insurance & financing",description:"Understand dental insurance, estimates, self-pay options and financing questions before agreeing to care."};
+export const metadata:Metadata={title:"Insurance & financing",description:site.isDemo?demoNoticeDescription:"Understand dental insurance, estimates, self-pay options and financing questions before agreeing to care."};
 
 export default function InsurancePage(){
+  if (site.isDemo) return <DemoNotice title="Insurance & financing"/>;
   const {insuranceNetworks,paymentMethods,financingOptions}=site.financial;
   return <PracticePage className="pt-page pt-insurance">
     <section className="practice-hero"><div className="shell"><PracticeBreadcrumb title="Insurance & financing"/><div className="pt-hero-grid"><div><PracticeLabel>Care with clarity</PracticeLabel><h1>Less uncertainty. <em>More understanding.</em></h1><p className="practice-lead">Know what to ask about dental costs, insurance benefits and payment options before making a decision about treatment.</p><div className="pt-actions"><PracticeLink href="#coverage" button>Explore coverage</PracticeLink><PracticeLink href="#estimate">Prepare your questions</PracticeLink></div></div><div className="pt-finance-art"><div className="pt-finance-top"><PracticeLabel>Plan with confidence</PracticeLabel><PatientIcon name="wallet"/></div><h2>Clear costs.<br/>Informed choices.</h2><div className="pt-finance-lines">{["Understand the proposed care","Confirm your insurance benefits","Review the full cost"].map((label,i)=><div key={label}><span>0{i+1}</span><strong>{label}</strong></div>)}</div></div></div></div></section>

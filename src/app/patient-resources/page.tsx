@@ -1,3 +1,5 @@
+import { site } from "@/config/site";
+import DemoNotice, { demoNoticeDescription } from "@/components/pages/DemoNotice";
 import type { Metadata } from "next";
 import { PracticePage, PracticeBreadcrumb, PracticeLabel, PracticeLink, PracticeClosing, SmileMark } from "@/components/pages/PracticeEditorial";
 import { PatientResourceCard, PatientFaqs, ServiceAccess, PatientUrgent } from "@/components/patients/PatientEditorial";
@@ -6,9 +8,10 @@ import { journalArticles } from "@/data/patient-resources";
 import { routes } from "@/data/routes";
 import { serviceDestination } from "@/lib/patient-services";
 
-export const metadata:Metadata={title:"Patient resources",description:"Find appointment information, patient forms, portal and payment access, practical dental guides and common questions."};
+export const metadata:Metadata={title:"Patient resources",description:site.isDemo?demoNoticeDescription:"Find appointment information, patient forms, portal and payment access, practical dental guides and common questions."};
 
 export default function PatientResourcesPage(){
+  if (site.isDemo) return <DemoNotice title="Patient resources"/>;
   const portal=serviceDestination("patientPortal");
   return <PracticePage className="pt-page pt-resources">
     <section className="practice-hero"><div className="shell"><PracticeBreadcrumb title="Patient resources"/><div className="pt-hero-grid"><div><PracticeLabel>Here to help</PracticeLabel><h1>Good information. <em>Better decisions.</em></h1><p className="practice-lead">Find practical information for your first visit, ongoing dental care, appointments and everyday questions — all in one place.</p><div className="pt-actions"><PracticeLink href="#patient-services" button>Patient services</PracticeLink><PracticeLink href="#helpful-guides">Explore guides</PracticeLink></div></div><div className="pt-resource-art"><SmileMark/><div><PracticeLabel>Care beyond the chair</PracticeLabel><h2>Support at every step.</h2></div></div></div></div></section>
