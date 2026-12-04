@@ -18,7 +18,6 @@ export default function Header() {
     return ()=>{breakpoint.removeEventListener("change",closeMenu);document.removeEventListener("pointerdown",closeOutside);document.removeEventListener("keydown",closeEscape);};
   },[]);
   return <header className="fh-header">
-    <div className="fh-topbar"><div className="shell"><span>Dental website concept · Not a real practice</span><a href="#demo-notice">About this demo <span aria-hidden="true">↗</span></a></div></div>
     <div className="shell fh-header-inner"><Brand/>
       <nav className="fh-desktop-nav" aria-label="Main navigation">{links.map(link=><a key={link.href} href={link.href}>{link.label}</a>)}</nav>
       <a className="fh-button fh-header-cta" href="#visit">Book a visit <span aria-hidden="true">↗</span></a>

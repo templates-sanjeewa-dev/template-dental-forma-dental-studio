@@ -45,10 +45,10 @@ export const journalArticles = [
 ] as const;
 
 export const patientFaqs = [
-  ["What should I bring to a first appointment?", "Ask your chosen practice what documents and information it needs, including insurance details if relevant. Bring any questions you want to discuss. Do not enter medical information into this demonstration website."],
+  ["What should I bring to a first appointment?", "Ask your chosen practice what documents and information it needs, including insurance details if relevant. Bring any questions you want to discuss."],
   ["What if I feel nervous about visiting the dentist?", "Let your dental team know about your concerns before the visit. Ask what comfort options are available and how you can communicate during treatment."],
   ["Can I discuss cosmetic treatment at a routine visit?", "You can ask your dentist about cosmetic concerns at a visit. An appropriate assessment helps the clinician explain suitable options and their limitations."],
   ["Will my insurance cover treatment?", "Benefits depend on your insurance policy and the proposed treatment. Confirm eligibility, coverage and estimated out-of-pocket costs with your insurer and practice."],
   ["How do I know what a treatment will cost?", "Request an estimate and discuss what is included, possible changes to the plan, payment methods and insurance benefits before agreeing to care."],
-  ["Can I book an actual appointment here?", "No. Forma Dental Studio is a fictional website concept. This page does not provide dental services, accept appointments or collect patient details."],
+  ["What if I need urgent dental care?", "Contact a local dental practice directly for urgent dental concerns. If you have trouble breathing or swallowing, severe facial swelling or uncontrolled bleeding, seek emergency medical care."],
 ] as const;

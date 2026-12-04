@@ -14,3 +14,9 @@ December 2026 homepage redesign. The OneForma reference informs editorial compos
 - Existing stock images are provisional. The portfolio concept explicitly discloses fictional practice, illustrative people/interiors and no real clinical services or reviews. A genuine practice must provide verified details, consented photos, reviews and secure integrations.
 - Old homepage components and styles are retained as reference but not imported by the new entrypoint. No dependency updates.
 - Browser/build validation and image crop/rights review remain required before release.
+
+## Editorial refinement
+- Remove demo messaging from navigation and body; keep a concise disclosure in the footer. Booking remains local-only, never submits a request, and states that no appointment was sent on review.
+- Replace testimonial placeholder with original patient-care content; no fabricated reviews, credentials, names or claims.
+- Use an arched hero portrait, abstract smile mark, asymmetric treatment cards, team feature, wider studio composition, and photographic closing section. Existing fonts and palette retained. Use CSS motion with reduced-motion support, no scroll hijacking.
+- Replace branded reception imagery and inconsistent portraits with selected stock photography. Browser rendering, cropping and rights still need verification.

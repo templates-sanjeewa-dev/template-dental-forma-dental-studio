@@ -8,11 +8,14 @@ function photo(id: number, alt: string, sourceSlug: string) {
 }
 
 export const homePhotos = {
-  welcome: photo(6809645, "Illustrative modern dental clinic reception area", "a-dental-clinic-reception-desk"),
-  general: photo(5622240, "A dental consultation with a patient looking in a mirror", "patient-and-dentist"),
-  cosmetic: photo(20262732, "A woman smiling in soft indoor daylight; illustrative portrait", "portrait-of-a-woman-smiling"),
+  welcome: photo(6812453, "A modern dental treatment room with a dental chair and equipment", "a-dental-equipment-in-the-clinic"),
+  hero: photo(7622735, "A smiling woman in a beige sweater against a neutral studio background", "photo-of-a-beautiful-woman-smiling"),
+  closing: photo(5885674, "A smiling woman looking to the side against a warm beige background", "smiling-young-ethnic-woman-looking-away-in-beige-studio"),
+  team: photo(37458081, "Two dental professionals standing in a modern clinic", "friendly-dental-professionals-in-modern-clinic"),
+  general: photo(3884101, "A dental professional speaking with a patient during a consultation", "cheerful-young-female-dentist-talking-with-patient-in-modern-clinic"),
+  cosmetic: photo(16459028, "A smiling woman in a beige turtleneck against a plain studio background", "portrait-of-a-woman"),
   restorative: photo(4269700, "Dental professional holding a dental model", "a-person-holding-a-teeth-model"),
-  experience: photo(4269353, "Dental professional explaining a model during a consultation", "a-dentist-pointing-at-a-dental-model-while-talking-to-a-patient"),
+  experience: photo(3845757, "A dental professional explaining a dental model to a patient", "cheerful-young-female-dentist-discussing-tooth-structure-with-client"),
   dentistOne: photo(6627836, "Illustrative portrait of a dental professional in teal scrubs", "portrait-of-smiling-dentist-in-clinic"),
   dentistTwo: photo(31043312, "Illustrative portrait of a dental professional in dark scrubs", "professional-female-dentist-in-black-scrubs"),
   studio: photo(6812480, "Illustrative modern dental treatment room and equipment", "dental-chair-and-equipment-in-a-clinic"),

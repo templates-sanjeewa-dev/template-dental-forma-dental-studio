@@ -18,3 +18,13 @@ Stage 6: original SVG service illustrations and care benefit icons are embedded 
 
 ## December 2026 redesign
 The hero now uses the existing natural smiling portrait (4554000); the treatment photos are reactivated and the consultation photo illustrates the approach. Existing stock images and remote delivery remain provisional; no new third-party imagery was introduced. Original brand icon retains its geometry with updated colours. Verify crop, loading and usage rights before client release.
+
+## Editorial refinement — selected stock sources
+- [Hero portrait](https://www.pexels.com/photo/photo-of-a-beautiful-woman-smiling-7622735/)
+- [Closing portrait](https://www.pexels.com/photo/smiling-young-ethnic-woman-looking-away-in-beige-studio-5885674/)
+- [Team photograph](https://www.pexels.com/photo/friendly-dental-professionals-in-modern-clinic-37458081/)
+- [General care](https://www.pexels.com/photo/cheerful-young-female-dentist-talking-with-patient-in-modern-clinic-3884101/)
+- [Cosmetic portrait](https://www.pexels.com/photo/portrait-of-a-woman-16459028/)
+- [Consultation](https://www.pexels.com/photo/cheerful-young-female-dentist-discussing-tooth-structure-with-client-3845757/)
+- [Studio interior](https://www.pexels.com/photo/a-dental-equipment-in-the-clinic-6812453/) replaces reception showing third-party branding.
+These are stock references, not original Forma photographs or actual team members. Source listings were checked; image rendering and commercial releases remain to be checked. Disclosure is consolidated in the footer.
