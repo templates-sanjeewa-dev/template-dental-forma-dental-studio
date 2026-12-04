@@ -1,19 +1,7 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import Hero from "@/components/home/Hero";
-import Welcome from "@/components/home/Welcome";
-import Treatments from "@/components/home/Treatments";
-import Team from "@/components/home/Team";
-import Studio from "@/components/home/Studio";
-import SmileFeature from "@/components/home/SmileFeature";
-import NewPatients from "@/components/home/NewPatients";
-import VisitBanner from "@/components/home/VisitBanner";
-import Journal from "@/components/home/Journal";
-import PatientFaq from "@/components/home/PatientFaq";
-import Appointment from "@/components/home/Appointment";
-import "@/styles/home.css";
-import "@/styles/home-editorial.css";
-import "@/styles/home-resources.css";
+import { Hero, Treatments, Approach, Team, PatientGuide, Studio, Stories, Questions, Appointment } from "@/components/home/EditorialHome";
+import "@/styles/forma-home.css";
 
 export default function Home() {
   return (
@@ -22,15 +10,13 @@ export default function Home() {
       <Header />
       <main id="main-content" tabIndex={-1}>
         <Hero />
-        <Welcome />
         <Treatments />
+        <Approach />
         <Team />
-        <VisitBanner />
+        <PatientGuide />
         <Studio />
-        <SmileFeature />
-        <NewPatients />
-        <Journal />
-        <PatientFaq />
+        <Stories />
+        <Questions />
         <Appointment />
       </main>
       <Footer />

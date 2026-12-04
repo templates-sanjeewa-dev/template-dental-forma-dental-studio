@@ -2,91 +2,27 @@
 
 import { useEffect, useRef } from "react";
 import Brand from "@/components/ui/Brand";
-import Arrow from "@/components/ui/Arrow";
-import { featuredTreatments } from "@/data/practice";
 
-const practiceLinks = [
-  { href: "#approach", label: "About Forma" },
-  { href: "#team", label: "Our team" },
-  { href: "#studio", label: "The studio" },
-];
-
-const patientLinks = [
-  { href: "#new-patients", label: "New patients" },
-  { href: "#insurance", label: "Insurance & payment" },
-  { href: "#faq", label: "Common questions" },
-];
-
-function Chevron() {
-  return <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-}
+const links = [{href:"#approach",label:"About"},{href:"#treatments",label:"Treatments"},{href:"#new-patients",label:"New patients"},{href:"#studio",label:"The studio"},{href:"#faq",label:"FAQs"}];
 
 export default function Header() {
-  const header = useRef<HTMLElement>(null);
-  
-  function closeMenus() {
-    header.current?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach((item) => { item.open = false; });
-  }
-
-  useEffect(() => {
-    const breakpoint = window.matchMedia("(width > 1080px)");
-    const onResize = () => closeMenus();
-    const onPointer = (event: PointerEvent) => {
-      if (!(event.target instanceof Node)) return;
-      header.current?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach((item) => {
-        if (!item.contains(event.target as Node)) item.open = false;
-      });
-    };
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      const focused = document.activeElement;
-      const opened = Array.from(header.current?.querySelectorAll<HTMLDetailsElement>("details[open]") ?? []);
-      const active = opened.find((item) => item.contains(focused)) ?? opened[0];
-      if (active) {
-        closeMenus();
-        active.querySelector("summary")?.focus();
-      }
-    };
-    breakpoint.addEventListener("change", onResize);
-    document.addEventListener("pointerdown", onPointer);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      breakpoint.removeEventListener("change", onResize);
-      document.removeEventListener("pointerdown", onPointer);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, []);
-
-  return (
-    <header className="site-header" ref={header}>
-      <div className="demo-strip"><div className="shell demo-strip-inner"><span>Demo website · Not a real dental practice</span><a href="#demo-notice">About this demo <span aria-hidden="true">↗</span></a></div></div>
-      <div className="shell header-inner">
-        <Brand />
-        <nav className="desktop-nav" aria-label="Main navigation">
-          <details className="treatment-menu" name="forma-desktop"><summary>About <Chevron /></summary>
-            <div className="treatment-menu-panel">{practiceLinks.map((item) => <a href={item.href} key={item.href} onClick={closeMenus}>{item.label}</a>)}</div>
-          </details>
-          <details className="treatment-menu" name="forma-desktop"><summary>Treatments <Chevron /></summary>
-            <div className="treatment-menu-panel"><a href="#treatments" onClick={closeMenus}>All treatments</a>{featuredTreatments.map((item) => <a href={`#${item.id}`} key={item.id} onClick={closeMenus}>{item.name}</a>)}</div>
-          </details>
-          <details className="treatment-menu" name="forma-desktop"><summary>Patients <Chevron /></summary>
-            <div className="treatment-menu-panel">{patientLinks.map((item) => <a href={item.href} key={item.href} onClick={closeMenus}>{item.label}</a>)}</div>
-          </details>
-          <a href="#journal" onClick={closeMenus}>Journal</a>
-        </nav>
-        <div className="header-actions">
-          <a href="#visit" className="button button-primary header-cta" onClick={closeMenus}>Book an appointment <Arrow /></a>
-          <details className="mobile-menu">
-            <summary className="menu-toggle" aria-label="Navigation menu"><span className="menu-lines" aria-hidden="true"><i/><i/></span><span className="menu-text">Menu</span></summary>
-            <nav className="mobile-navigation" aria-label="Mobile navigation">
-              <div className="mobile-group"><p>About</p>{practiceLinks.map((item) => <a href={item.href} key={item.href} onClick={closeMenus}>{item.label}</a>)}</div>
-              <div className="mobile-group"><p>Treatments</p><a href="#treatments" onClick={closeMenus}>All treatments</a>{featuredTreatments.map((item) => <a href={`#${item.id}`} key={item.id} onClick={closeMenus}>{item.name}</a>)}</div>
-              <div className="mobile-group"><p>Patients</p>{patientLinks.map((item) => <a href={item.href} key={item.href} onClick={closeMenus}>{item.label}</a>)}<a href="#journal" onClick={closeMenus}>Journal</a></div>
-              <a href="#visit" className="button button-primary" onClick={closeMenus}>Book a visit <Arrow /></a>
-            </nav>
-          </details>
-        </div>
-      </div>
-    </header>
-  );
+  const menu = useRef<HTMLDetailsElement>(null);
+  function closeMenu() { if(menu.current) menu.current.open = false; }
+  useEffect(()=>{
+    const closeOutside = (e: PointerEvent) => { if(e.target instanceof Node && menu.current && !menu.current.contains(e.target)) menu.current.open=false; };
+    const closeEscape = (e: KeyboardEvent) => { if(e.key==="Escape" && menu.current?.open) { menu.current.open=false; menu.current.querySelector("summary")?.focus(); } };
+    const breakpoint=window.matchMedia("(min-width: 901px)");
+    breakpoint.addEventListener("change",closeMenu);
+    document.addEventListener("pointerdown",closeOutside);
+    document.addEventListener("keydown",closeEscape);
+    return ()=>{breakpoint.removeEventListener("change",closeMenu);document.removeEventListener("pointerdown",closeOutside);document.removeEventListener("keydown",closeEscape);};
+  },[]);
+  return <header className="fh-header">
+    <div className="fh-topbar"><div className="shell"><span>Dental website concept · Not a real practice</span><a href="#demo-notice">About this demo <span aria-hidden="true">↗</span></a></div></div>
+    <div className="shell fh-header-inner"><Brand/>
+      <nav className="fh-desktop-nav" aria-label="Main navigation">{links.map(link=><a key={link.href} href={link.href}>{link.label}</a>)}</nav>
+      <a className="fh-button fh-header-cta" href="#visit">Book a visit <span aria-hidden="true">↗</span></a>
+      <details ref={menu} className="fh-mobile-menu"><summary aria-label="Toggle navigation"><span>Menu</span><span className="fh-menu-icon" aria-hidden="true"/></summary><nav aria-label="Mobile navigation">{links.map(link=><a key={link.href} href={link.href} onClick={closeMenu}>{link.label}</a>)}<a href="#visit" className="fh-button" onClick={closeMenu}>Book a visit <span aria-hidden="true">↗</span></a></nav></details>
+    </div>
+  </header>;
 }

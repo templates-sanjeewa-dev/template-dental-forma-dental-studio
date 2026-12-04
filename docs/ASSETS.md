@@ -15,3 +15,6 @@ All photos are provisional stock references for a fictional website concept, not
 - Typography: Manrope and Inter via next/font/google.
 
 Stage 6: original SVG service illustrations and care benefit icons are embedded in TypeScript components. They are decorative, not anatomical or clinical guidance. The three previous treatment stock photos and consultation stock photo remain in the source catalog for possible later use but are not rendered in the redesigned main homepage. Existing team, studio and smile photos remain provisional.
+
+## December 2026 redesign
+The hero now uses the existing natural smiling portrait (4554000); the treatment photos are reactivated and the consultation photo illustrates the approach. Existing stock images and remote delivery remain provisional; no new third-party imagery was introduced. Original brand icon retains its geometry with updated colours. Verify crop, loading and usage rights before client release.
