@@ -1,8 +1,9 @@
-// Fictional practice content for the portfolio demonstration.
+// Legacy homepage fields; public site identity lives in config/site.
+import { site } from "@/config/site";
 export const practice = {
-  name: "Forma Dental Studio",
-  tagline: "Dentistry, thoughtfully reimagined.",
-  isDemo: true,
+  name: site.name,
+  tagline: site.tagline,
+  isDemo: site.isDemo,
   hero: {
     image: "https://images.pexels.com/photos/3762102/pexels-photo-3762102.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Illustrative studio portrait of a smiling woman against a blue background",

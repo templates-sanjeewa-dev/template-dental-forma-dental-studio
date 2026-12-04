@@ -2,6 +2,7 @@
   color-scheme: light;
   --paper:#F8F7F3; --white:#FFFFFF; --soft:#DFE8DE; --accent:#577D68; --feature:#DFE8DE; --primary:#193C32; --ink:#202622; --muted:#526058; --line:#D8DED6; --primary-hover:#285344;
   --shell:1440px; --gutter:clamp(20px,5.55vw,80px); --radius-panel:16px; --radius-card:12px; --radius-control:8px; --ease:cubic-bezier(.22,1,.36,1);
+  --space-section:clamp(56px,8vw,116px); --space-content:clamp(24px,4vw,48px);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}

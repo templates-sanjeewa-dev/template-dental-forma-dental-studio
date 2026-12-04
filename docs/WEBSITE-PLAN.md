@@ -1,0 +1,34 @@
+# Forma commercial website roadmap
+
+## Scope
+Independent US general, cosmetic and restorative dental practices. Independent deployment per client, not a multi-tenant SaaS. Keep the portfolio site noindex and do not invent provider credentials, addresses, opening hours, patient stories or clinical results.
+
+## Sessions
+1. Architecture and design foundation — shared site layout, route registry, practice settings, internal page primitives, real navigation, initial route content.
+2. Homepage polish, cross-page links and final photography direction.
+3. Bespoke about, team, studio and verified individual dentist profiles.
+4. Treatment system and flexible treatment layout.
+5. Treatment content, media, FAQs and cross-linking.
+6. Patient information, insurance, financing and resources.
+7. Contact, location and emergency care.
+8. Booking, approved patient portal, secure forms and payment provider links.
+9. Journal and article layouts.
+10. Optional CMS (verify compatibility first).
+11. SEO, accessibility, privacy and security review.
+12. Browser/device/build testing, deployment and handover.
+
+## Route map
+Home /; About /about; Team /team; individual provider /team/[slug] (reserved until verified profile content exists); Studio /studio; Treatments /treatments; nine treatment slugs under /treatments/[slug]; Emergency /emergency; New Patients /new-patients; Insurance /insurance-financing; Resources /patient-resources; Contact /contact; Book /book; Journal /journal and /journal/[slug]; Privacy /privacy; Accessibility /accessibility; custom 404.
+Optional future routes: verified patient reviews, gallery, memberships, additional locations and treatments.
+
+## Architecture decisions
+- Root layout owns header, footer, skip link and main landmark. Homepage remains a composition of existing sections; no duplicated shell.
+- src/config/site.ts contains public practice identity, nullable contact and external integration settings. No real client details or credentials yet. Keep noindex hard-coded until launch review.
+- src/data/routes.ts owns navigation and stable URLs. src/data/treatments.ts supplies typed treatment entries; existing journal content supplies static article slugs. Unknown dynamic slugs use notFound().
+- src/data/team.ts defines verified dentist content contract. No named dentist profiles or dummy dynamic routes generated until content exists (avoids fabricating staff and empty static params with Cache Components).
+- src/components/pages/PageLayout.tsx provides accessible breadcrumb, page hero, content sections, link/info cards and optional CTA. Shared design in src/styles/site.css; existing homepage CSS preserved.
+- Current internal routes are first-pass useful foundation pages, not finished bespoke designs or approved clinical/legal content.
+- No dependency upgrades, CMS, database, live booking, payment, patient-data collection or analytics in stage 1.
+
+## Verification and launch gates
+Run npm ci, npm run lint, npx tsc --noEmit and npm run build in a local environment with dependencies installed. Test all registered routes, unknown slugs, keyboard/mobile menus, back/forward navigation, no horizontal overflow, image rendering, booking preview and privacy disclosures. Before real launch: verified content and photos, approved clinical/legal copy, integration privacy review and applicable agreements, accessibility and performance testing, domain and indexing approval.
