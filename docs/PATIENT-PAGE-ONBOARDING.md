@@ -17,3 +17,6 @@ General insurance information uses ADA MouthHealthy (https://www.mouthhealthy.or
 
 ## Release checks
 Test checkboxes, progress and reset using keyboard/touch; verify empty and populated configuration paths, valid/invalid service URLs, native FAQ disclosures, internal links, mobile layouts, image rendering, lint, TypeScript and production build. Check approved external services in real client deployment, not against invented URLs.
+
+## Chat 8 integration update
+Patient services now use src/lib/patient-services.ts, which blocks all external service destinations in portfolio mode and requires an exact configured HTTPS origin in integrations.approvedOrigins for a real practice. Financing links follow the same rule. See INTEGRATION-ONBOARDING.md for the complete setup and verification procedure.

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { site } from "@/config/site";
+import { serviceDestination } from "@/lib/patient-services";
 import { routes } from "@/data/routes";
 import type { PatientQuestion } from "@/data/patient-guides";
 import { PracticeLabel, PracticeLink } from "@/components/pages/PracticeEditorial";
@@ -27,12 +27,6 @@ export function PatientFaqs({items,title="Good questions. Clear answers."}:{item
 export function PatientResourceCard({title,description,href,icon}:{title:string;description:string;href:string;icon:PatientIconName}){
   return <Link className="pt-resource-card" href={href}><span className="pt-resource-icon"><PatientIcon name={icon}/></span><span><strong>{title}</strong><span>{description}</span></span><PatientIcon name="arrow"/></Link>;
 }
-// A configured service is still subject to client privacy/vendor approval.
-// Do not forward identifiers, query parameters or patient information from this site.
-export function approvedServiceUrl(value:string|null|undefined):string|null{
-  if(!value)return null;
-  try{const url=new URL(value);return url.protocol==="https:"&&!url.username&&!url.password?url.href:null;}catch{return null;}
-}
 export function ServiceAccess({kind}:{kind:"forms"|"patientPortal"|"payment"}){
   const details={
     forms:{title:"Patient forms",description:"Complete requested registration through the practice's approved process.",icon:"file",label:"Open patient forms"},
@@ -40,8 +34,8 @@ export function ServiceAccess({kind}:{kind:"forms"|"patientPortal"|"payment"}){
     payment:{title:"Pay a bill",description:"Use the confirmed payment method for your dental account.",icon:"card",label:"Open payment service"},
   } as const;
   const item=details[kind];
-  const href=approvedServiceUrl(site.integrations[kind]);
-  return <article className="pt-service-card"><span className="pt-resource-icon"><PatientIcon name={item.icon}/></span><h3>{item.title}</h3><p>{item.description}</p>{href?<a className="practice-text-link" href={href}>{item.label}<PatientIcon name="arrow"/></a>:<><p className="pt-service-note">Contact the practice for access instructions.</p><PracticeLink href={routes.contact}>Contact information</PracticeLink></>}</article>;
+  const href=serviceDestination(kind);
+  return <article className="pt-service-card"><span className="pt-resource-icon"><PatientIcon name={item.icon}/></span><h3>{item.title}</h3><p>{item.description}</p>{href?<a className="practice-text-link" href={href} referrerPolicy="no-referrer" rel="noreferrer">{item.label}<PatientIcon name="arrow"/></a>:<><p className="pt-service-note">Contact the practice for access instructions.</p><PracticeLink href={routes.contact}>Contact information</PracticeLink></>}</article>;
 }
 export function PatientUrgent(){
   return <aside className="pt-urgent"><div><h3>Need urgent dental care?</h3><p>Contact a local dentist directly for urgent dental concerns. Do not use routine booking for emergencies.</p></div><PracticeLink href={routes.emergency}>Emergency care guidance</PracticeLink></aside>;

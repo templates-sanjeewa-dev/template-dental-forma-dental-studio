@@ -1,0 +1,49 @@
+/* Stage 8 — responsive appointment planner and hosted-service handoff. */
+.bk-page .bk-hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,84px);align-items:start}
+.bk-intro{padding-top:clamp(0px,2vw,24px)}
+.bk-intro-links{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:12px}
+.bk-urgent-inline{border-top:1px solid var(--line);margin-top:30px;padding-top:20px;max-width:510px}
+.bk-urgent-inline strong{color:var(--primary);font-size:16px}
+.bk-urgent-inline p{font-size:14px;margin-top:6px}
+.bk-urgent-inline .practice-text-link{margin-top:4px}
+.bk-journey{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3.4vw,44px);min-width:0}
+.bk-journey-top{display:flex;justify-content:space-between;gap:12px;color:#466b55;font-size:11px;letter-spacing:.06em;font-weight:700}
+.bk-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:22px 0 28px;padding:0;gap:8px}
+.bk-progress li{display:flex;align-items:center;gap:7px;min-width:0;color:var(--muted);font-size:11px;padding-bottom:11px;border-bottom:2px solid var(--line)}
+.bk-progress li>span{display:grid;place-items:center;border-radius:50%;width:23px;height:23px;background:var(--paper);flex-shrink:0}
+.bk-progress li.bk-progress-active{border-color:var(--primary);color:var(--primary);font-weight:650}
+.bk-progress-active>span{background:var(--soft)!important}
+.bk-progress li[aria-current=step]>span{background:var(--primary)!important;color:white}
+.bk-journey h2{font-size:clamp(26px,3vw,41px);margin-bottom:22px}
+.bk-options{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
+.bk-option{display:flex;gap:13px;align-items:start;border:1px solid var(--line);padding:15px;border-radius:9px;cursor:pointer;min-width:0}
+.bk-option:has(input:checked){border-color:var(--primary);background:#e9efe8}
+.bk-option:hover{background:var(--paper)}
+.bk-option input{width:19px;height:19px;accent-color:var(--primary);margin:2px 0 0;flex-shrink:0}
+.bk-option>span{display:grid;gap:4px;min-width:0}
+.bk-option strong{font-size:15px;line-height:1.45;color:var(--primary);font-weight:650}
+.bk-option>span>span{font-size:13px;line-height:1.5;color:var(--muted)}
+.bk-controls{display:flex;gap:10px;margin-top:20px;align-items:center}
+.bk-page .bk-controls .fh-button{margin:0}
+.bk-next{border:0;flex:1;min-width:0}
+.bk-next:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.bk-back{min-height:50px;border:1px solid var(--line);background:white;color:var(--primary);border-radius:8px;padding:12px 18px;font-size:14px;font-weight:600}
+.bk-local-note{font-size:12px;margin-top:17px}
+.bk-review dl{margin:0 0 20px;border-top:1px solid var(--line)}
+.bk-review dl>div{padding:13px 0;border-bottom:1px solid var(--line);display:grid;gap:5px}
+.bk-review dt{color:var(--muted);font-size:12px}
+.bk-review dd{margin:0;font-weight:650;color:var(--primary)}
+.bk-review p.bk-status{padding:16px;background:var(--soft);border-radius:8px;color:var(--primary);font-size:14px}
+.bk-hosted h2{margin-top:21px}
+.bk-hosted-intro{font-size:15px;margin-bottom:18px}
+.bk-hosted-options{display:grid;gap:12px}
+.bk-hosted-options article{padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.bk-hosted-options h3{font-size:21px;margin-bottom:8px}
+.bk-hosted-options p{font-size:14px}
+.bk-hosted-options .fh-button{margin-top:14px}
+.bk-hosted-contact{margin-top:12px}
+.bk-guide-grid,.bk-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.bk-bottom{padding-bottom:clamp(30px,5vw,70px)}
+@media(max-width:900px){.bk-guide-grid{grid-template-columns:1fr}.bk-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.bk-page .bk-hero-grid{grid-template-columns:1fr;gap:26px}.bk-intro{padding-top:0}.bk-journey{width:100%;max-width:640px}}
+@media(max-width:480px){.bk-service-grid{grid-template-columns:1fr}.bk-progress li{font-size:10px;gap:4px;flex-direction:column;align-items:start}.bk-journey{padding:19px;border-radius:13px}.bk-option{padding:12px;gap:10px}}

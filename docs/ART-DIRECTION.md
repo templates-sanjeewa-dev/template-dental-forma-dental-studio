@@ -35,3 +35,6 @@ Patient pages have complementary compositions: the new-patient photography-led h
 
 ## Commercial roadmap / Chat 7
 Contact uses a photographic hero, practical three-column contact/location/hours panel and a branded directions composition. Emergency prioritizes readable medical red flags and direct-contact guidance above educational content, without a routine appointment CTA on the emergency page itself. Scoped responsive layouts, native FAQs and no embedded map. Actual practice details stay unset pending client onboarding.
+
+## Commercial roadmap / Chat 8
+Appointment page has a balanced split hero with a dedicated responsive visit planner, accessible step indicators, review state, practical resource cards and patient service links. Production configurations use direct hosted scheduling handoffs rather than an artificial calendar. No availability or confirmation is invented. No new photography, dependencies or trackers.

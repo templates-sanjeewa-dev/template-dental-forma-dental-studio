@@ -25,7 +25,17 @@ export type PracticeDetails = {
     paymentMethods: readonly string[];
     financingOptions: readonly { name:string; description:string; url?:string }[];
   };
-  integrations: { booking: string | null; patientPortal: string | null; forms: string | null; payment: string | null };
+  integrations: {
+    booking: string | null;
+    newPatientBooking: string | null;
+    existingPatientBooking: string | null;
+    patientPortal: string | null;
+    forms: string | null;
+    payment: string | null;
+    bookingProvider: string | null;
+    bookingMode: "scheduling" | "request";
+    approvedOrigins: readonly string[];
+  };
 };
 
 export const site: PracticeDetails = {
@@ -41,5 +51,9 @@ export const site: PracticeDetails = {
     emergencyPhone: null, afterHours: null, offersUrgentCare: false,
   },
   financial: { insuranceNetworks: [], paymentMethods: [], financingOptions: [] },
-  integrations: { booking: null, patientPortal: null, forms: null, payment: null },
+  integrations: {
+    booking: null, newPatientBooking: null, existingPatientBooking: null,
+    patientPortal: null, forms: null, payment: null,
+    bookingProvider: null, bookingMode: "scheduling", approvedOrigins: [],
+  },
 };
