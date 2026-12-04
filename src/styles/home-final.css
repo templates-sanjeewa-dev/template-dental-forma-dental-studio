@@ -87,3 +87,41 @@
  .forma-home .fh-closing-photo{aspect-ratio:1.35}
 }
 @media(prefers-reduced-motion:no-preference){.forma-home .fh-hero-copy{animation-duration:.45s}.forma-home .fh-hero-art{animation-duration:.6s}.forma-home .fh-section .fh-photo{animation:none}}
+
+/* Tablet treatment cards have one row each, rather than two cramped columns. */
+@media (min-width: 481px) and (max-width: 1100px) {
+  .forma-home .fh-treatment-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .forma-home .fh-treatment, .forma-home .fh-treatment:first-child {
+    display: grid; grid-row: auto; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); min-height: 240px;
+  }
+  .forma-home .fh-treatment-photo-link, .forma-home .fh-treatment:first-child .fh-treatment-photo-link { height: 100%; }
+  .forma-home .fh-treatment-photo, .forma-home .fh-treatment:first-child .fh-treatment-photo { height: 100%; aspect-ratio: auto; min-height: 240px; }
+  .forma-home .fh-treatment-body { padding: clamp(18px, 3vw, 32px); }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .forma-home .fh-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .forma-home .fh-hero-copy { max-width: 660px; }
+  .forma-home .fh-hero h1 { font-size: clamp(2.75rem, 7vw, 4rem); }
+  .forma-home .fh-hero-art { max-width: 510px; justify-self: center; }
+  .forma-home .fh-hero-photo { max-height: 470px; }
+  .forma-home .fh-actions { flex-direction: row; align-items: center; }
+}
+.forma-home .fh-section-head > *, .forma-home .fh-team-editorial > *, .forma-home .fh-approach-grid > *,
+.forma-home .fh-patient-grid > *, .forma-home .fh-faq-grid > *, .forma-home .fh-studio-side > *,
+.forma-home .fh-closing-banner > * { min-width: 0; }
+@media (max-width: 480px) {
+  .forma-home .fh-hero h1 { font-size: clamp(2.125rem, 10vw, 3rem); }
+  .forma-home .fh-hero-art { padding: 12px 16px 16px 12px; }
+  .forma-home .fh-trust { grid-template-columns: minmax(0, 1fr); }
+  .forma-home .fh-trust-item, .forma-home .fh-trust-item:first-child, .forma-home .fh-trust-item:last-child {
+    flex-direction: row; align-items: center; min-height: 60px; padding: 11px 0; gap: 12px;
+  }
+  .forma-home .fh-trust-item + .fh-trust-item { border-left: 0; border-top: 1px solid var(--line); }
+  .forma-home .fh-trust-item strong { font-size: var(--type-ui); }
+  .forma-home .fh-trust-item p { display: block; font-size: var(--type-caption); }
+  .forma-home .fh-trust-arrow { display: grid; }
+  .forma-home .fh-treatment-body li a { display: block; padding-block: 8px; }
+  .forma-home .fh-studio-side { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .forma-home .fh-appointment-copy { padding: clamp(20px, 6vw, 28px); }
+  .forma-home .fh-appointment h2 { font-size: clamp(2rem, 8.8vw, 2.75rem); }
+}

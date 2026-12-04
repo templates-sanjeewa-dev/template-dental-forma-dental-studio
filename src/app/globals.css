@@ -32,3 +32,12 @@ button,summary{cursor:pointer}
 .skip-link{position:fixed;z-index:100;top:12px;left:12px;padding:12px 18px;background:white;transform:translateY(-150%)}
 .skip-link:focus{transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Reflow: permit long client-provided text to wrap without hiding overflow. */
+main, .shell { min-width: 0; }
+main h1, main h2, main h3, main p, main li { overflow-wrap: break-word; }
+main img { max-width: 100%; }
+@media (max-width: 480px) {
+  :root { --gutter: clamp(16px, 5vw, 24px); --space-section: clamp(44px, 12vw, 56px); }
+  .skip-link { max-width: calc(100% - 24px); }
+}

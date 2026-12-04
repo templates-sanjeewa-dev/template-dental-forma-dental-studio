@@ -47,3 +47,24 @@
 @media(max-width:900px){.bk-guide-grid{grid-template-columns:1fr}.bk-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.bk-page .bk-hero-grid{grid-template-columns:1fr;gap:26px}.bk-intro{padding-top:0}.bk-journey{width:100%;max-width:640px}}
 @media(max-width:480px){.bk-service-grid{grid-template-columns:1fr}.bk-progress li{font-size:10px;gap:4px;flex-direction:column;align-items:start}.bk-journey{padding:19px;border-radius:13px}.bk-option{padding:12px;gap:10px}}
+
+/* Booking layout stays roomy on portrait tablets and compact phones. */
+.bk-page .bk-hero-grid > *, .bk-hosted-options article { min-width: 0; }
+.bk-journey-top { flex-wrap: wrap; }
+.bk-progress li { overflow-wrap: anywhere; }
+.bk-next { overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .bk-page .bk-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .bk-journey { width: 100%; max-width: 680px; }
+}
+@media (max-width: 480px) {
+  .bk-progress li { font-size: var(--type-label); }
+  .bk-journey { padding: clamp(14px, 4vw, 20px); }
+  .bk-controls { flex-wrap: wrap; }
+  .bk-next { padding-inline: 14px; gap: 10px; }
+}
+@media (max-width: 360px) {
+  .bk-controls { flex-direction: column; align-items: stretch; }
+  .bk-controls > button { width: 100%; }
+  .bk-option { padding: 10px; }
+}

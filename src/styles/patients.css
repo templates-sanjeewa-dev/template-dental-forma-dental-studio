@@ -123,3 +123,20 @@
 .pt-urgent .practice-text-link{flex-shrink:1}
 }
 @media(max-width:480px){.pt-resource-grid,.pt-service-grid{grid-template-columns:1fr;gap:12px}.pt-resource-card{padding:16px;gap:12px;min-height:91px}.pt-resource-icon{width:42px;height:42px}.pt-term-grid article{padding:18px 10px}.pt-term-grid h3{font-size:19px}.pt-term-grid p{font-size:var(--type-caption)}.pt-journey li{padding:18px 12px}.pt-journey h3{font-size:19px}.pt-journey p{font-size:var(--type-caption)}.pt-checklist-bottom{align-items:flex-start}.pt-check-item{gap:11px}}
+
+/* Patient preparation, service cards and checklists. */
+.pt-page .pt-hero-grid > *, .pt-page .pt-prep-grid > *, .pt-page .pt-faq-grid > *,
+.pt-resource-grid > *, .pt-service-grid > *, .pt-check-item > span { min-width: 0; }
+.pt-checklist-bottom { flex-wrap: wrap; }
+.pt-checklist-bottom p { flex-basis: 180px; }
+@media (max-width: 480px) {
+  .pt-checklist { padding: 16px; }
+  .pt-resource-card > span:nth-child(2) { overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) {
+  .pt-journey, .pt-term-grid { grid-template-columns: minmax(0, 1fr); }
+  .pt-journey li, .pt-journey li:nth-child(odd) { padding: 18px 0; border-left: 0; }
+  .pt-journey li + li { border-top: 1px solid #527464; }
+  .pt-term-grid article:nth-child(even) { border-left: 0; }
+  .pt-journey p { font-size: var(--type-ui); }
+}

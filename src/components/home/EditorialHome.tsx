@@ -47,7 +47,7 @@ export function Hero() {
       </div>
       <figure className="fh-hero-art">
         <div className="fh-shape fh-shape-top" aria-hidden="true"/><div className="fh-shape fh-shape-bottom" aria-hidden="true"/>
-        <Photo photo={homePhotos.hero} className="fh-hero-photo" sizes="(max-width: 760px) 86vw, (max-width: 1440px) 42vw, 580px" priority/>
+        <Photo photo={homePhotos.hero} className="fh-hero-photo" sizes="(max-width: 480px) 86vw, (max-width: 900px) 480px, (max-width: 1440px) 42vw, 580px" priority/>
         <svg className="fh-hero-mark" aria-hidden="true" viewBox="0 0 120 120" fill="none"><path d="M12 44a48 48 0 0 1 96 0v9H12z" fill="#DFE8DE"/><path d="M12 65h96a48 48 0 0 1-96 0Z" fill="#193C32"/><path d="M35 76q25 27 50 0" stroke="#F8F7F3" strokeWidth="3" strokeLinecap="round"/></svg>
       </figure>
     </div>
@@ -69,7 +69,7 @@ export function Treatments() {
       <div className="fh-section-head"><div><Label>01 / Our treatments</Label><h2 id="treatments-title">Care for every kind of smile.</h2></div><div><p>From everyday dental health to restoring your confidence, discover care built around your individual needs.</p><TextLink href={routes.treatments}>Explore all treatments</TextLink></div></div>
       <div className="fh-treatment-grid">
         {featuredTreatments.map((item,i)=><article id={item.id} className="fh-treatment" key={item.id}>
-          <Link className="fh-treatment-photo-link" href={treatmentHref[item.id]} aria-label={`Learn about ${item.name.toLowerCase()}`}><Photo photo={treatmentDetails[item.id].photo} className="fh-treatment-photo" sizes={i===0?"(max-width: 480px) 90vw, (max-width: 760px) 45vw, (max-width: 1440px) 46vw, 640px":"(max-width: 480px) 90vw, (max-width: 760px) 45vw, (max-width: 1440px) 22vw, 300px"}/><span className="fh-photo-arrow"><Arrow diagonal/></span></Link>
+          <Link className="fh-treatment-photo-link" href={treatmentHref[item.id]} aria-label={`Learn about ${item.name.toLowerCase()}`}><Photo photo={treatmentDetails[item.id].photo} className="fh-treatment-photo" sizes={i===0?"(max-width: 480px) 90vw, (max-width: 1100px) 39vw, (max-width: 1440px) 46vw, 640px":"(max-width: 480px) 90vw, (max-width: 1100px) 39vw, (max-width: 1440px) 22vw, 300px"}/><span className="fh-photo-arrow"><Arrow diagonal/></span></Link>
           <div className="fh-treatment-body"><span className="fh-number">0{i+1}</span><h3>{item.name}</h3><p>{item.description}</p><ul>{treatmentServiceLinks[item.id].map(service=><li key={service.href}><Link href={service.href}>{service.label}</Link></li>)}</ul><TextLink href={treatmentHref[item.id]}>Explore care<span className="fh-visually-hidden">: {item.name}</span></TextLink></div>
         </article>)}
       </div>

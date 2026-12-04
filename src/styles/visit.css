@@ -66,3 +66,12 @@
 @media(max-width:480px){.vt-details-grid,.vt-concern-grid{grid-template-columns:1fr}.vt-emergency-notice{gap:10px;padding:16px}.vt-warning-icon{width:26px;height:26px;font-size:17px}.vt-detail-card{padding:20px}.vt-concern-grid article{padding:18px;gap:11px}}
 
 .vt-footer-address{white-space:pre-line;overflow-wrap:anywhere}
+
+/* Contact details and emergency guidance must reflow without clipped text. */
+.vt-hero-grid > *, .vt-arrival-grid > *, .vt-help > *, .vt-emergency-notice > div,
+.vt-concern-grid article > div, .vt-hours dt, .vt-hours dd { min-width: 0; }
+@media (max-width: 360px) {
+  .vt-emergency-notice { flex-direction: column; }
+  .vt-location-art { padding: 22px 18px; }
+  .vt-hours > div { flex-wrap: wrap; gap: 4px 12px; }
+}

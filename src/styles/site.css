@@ -11,7 +11,7 @@
 .site-nav-panel p,.site-mobile-group>p{font-size:var(--type-label);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-text);margin-bottom:8px}
 .site-nav-panel a{display:block;min-height:40px;padding:8px 0;white-space:normal}
 .site-nav-panel a:hover,.site-mobile-group a:hover{color:var(--accent-text);text-decoration:underline;text-underline-offset:4px}
-.fh-mobile-menu nav{max-height:75dvh;overflow-y:auto}
+.fh-mobile-menu nav{max-height:min(75vh,calc(100vh - 104px));max-height:min(75dvh,calc(100dvh - 104px));overflow-y:auto;overscroll-behavior:contain}
 .site-mobile-group{border-bottom:1px solid var(--line);padding:12px 4px}
 .site-mobile-group a{display:block;min-height:44px;padding:10px 0;font-size:var(--type-ui)}
 .site-footer-legal{display:flex;flex-wrap:wrap;gap:12px 20px}
@@ -51,3 +51,16 @@
 .site-not-found p{color:var(--muted);margin-bottom:25px}
 @media(max-width:760px){.site-hero-columns,.site-content-section{grid-template-columns:1fr}.site-page-cta .shell{align-items:flex-start;flex-direction:column}}
 @media(max-width:480px){.site-link-grid,.site-info-grid{grid-template-columns:1fr}.site-link-card,.site-info-grid article{padding:16px}.site-footer-legal{gap:10px}}
+
+/* Disclosure panels must stay within the viewport, including short landscape screens. */
+.site-nav-panel { max-height: min(70vh, 560px); max-height: min(70dvh, 560px); overflow-y: auto; overscroll-behavior: contain; }
+.site-nav-panel a, .fh-mobile-menu nav a { overflow-wrap: anywhere; }
+.site-content-section > *, .site-hero-columns > *, .site-link-grid > *, .site-info-grid > * { min-width: 0; }
+.site-breadcrumb > span { overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 480px) {
+  .site-page h1 { font-size: clamp(2rem, 8.5vw, 2.75rem); }
+  .fh-mobile-menu nav { padding: 12px 16px; }
+}
+@media (max-width: 960px) and (max-height: 400px) {
+  .fh-mobile-menu nav { max-height: max(96px, calc(100dvh - 92px)); }
+}

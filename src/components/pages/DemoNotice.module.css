@@ -50,3 +50,10 @@
 .panel .actions > a {
   margin-top: 0;
 }
+
+@media (max-width: 480px) {
+  .panel { padding: 32px 16px; min-width: 0; }
+  .panel h1 { font-size: clamp(2rem, 8vw, 2.5rem); }
+  .actions { width: 100%; flex-direction: column; align-items: center; gap: 8px; }
+  .description { width: 100%; overflow-wrap: break-word; }
+}

@@ -131,3 +131,24 @@
 .practice-caption-line{font-size:11px;flex-wrap:wrap}
 .practice-closing-inner{border-radius:14px}
 }
+
+/* Editorial reflow: avoid very narrow columns and preserve readable text. */
+.practice-about-hero > *, .practice-split > *, .practice-heading > *, .practice-closing-inner > *,
+.practice-explore-grid > *, .practice-provider-grid > *, .practice-role-grid > *,
+.practice-studio-gallery > * { min-width: 0; }
+.practice-closing-actions { min-width: 0; max-width: 100%; }
+@media (max-width: 900px) {
+  .practice-closing-inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .practice-closing-actions { justify-self: start; }
+}
+@media (max-width: 480px) {
+  .practice-page h1 { font-size: clamp(2rem, 8.5vw, 2.75rem); }
+  .practice-page h2 { font-size: clamp(1.75rem, 7.4vw, 2.25rem); }
+  .practice-closing-inner { padding: 24px 20px; }
+}
+@media (max-width: 360px) {
+  .practice-principles, .practice-principles-three { grid-template-columns: minmax(0, 1fr); }
+  .practice-principles article, .practice-principles article:nth-child(odd) { border-left: 0; padding: 18px 0; }
+  .practice-principles article + article { border-top: 1px solid var(--line); }
+  .practice-principles p:not(.practice-label) { font-size: var(--type-ui); }
+}

@@ -22,7 +22,7 @@ export default function Header() {
       const active=open.find(item=>item.contains(document.activeElement))??open[0];
       if(active){closeMenus();active.querySelector("summary")?.focus();}
     };
-    const breakpoint=window.matchMedia("(min-width: 901px)");
+    const breakpoint=window.matchMedia("(max-width: 960px)");
     breakpoint.addEventListener("change",closeMenus);
     document.addEventListener("pointerdown",closeOutside);
     document.addEventListener("keydown",closeEscape);
