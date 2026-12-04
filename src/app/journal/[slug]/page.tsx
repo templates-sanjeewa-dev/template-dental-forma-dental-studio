@@ -6,6 +6,11 @@ import { PageLayout, ContentSection, LinkCards } from "@/components/pages/PageLa
 import { journalArticles } from "@/data/patient-resources";
 import { routes } from "@/data/routes";
 
+// Resolve the slug before rendering its content or notFound(). Known slugs
+// remain prerendered via generateStaticParams; unknown ones may block navigation.
+// Opt out of instant-shell validation for this segment only.
+export const instant = false;
+
 type Props = {params:Promise<{slug:string}>};
 function getArticle(slug:string){return journalArticles.find(article=>article.slug===slug);}
 export function generateStaticParams(){return journalArticles.map(article=>({slug:article.slug}));}

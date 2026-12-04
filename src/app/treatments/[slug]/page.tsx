@@ -7,6 +7,11 @@ import { notFound } from "next/navigation";
 import { TreatmentDetail } from "@/components/treatments/TreatmentEditorial";
 import { getTreatment, treatments } from "@/data/treatments";
 
+// Resolve the slug before rendering its content or notFound(). Known slugs
+// remain prerendered via generateStaticParams; unknown ones may block navigation.
+// Opt out of instant-shell validation for this segment only.
+export const instant = false;
+
 type Props={params:Promise<{slug:string}>};
 export function generateStaticParams(){return treatments.map(treatment=>({slug:treatment.slug}));}
 export async function generateMetadata({params}:Props):Promise<Metadata>{
