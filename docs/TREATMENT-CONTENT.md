@@ -3,7 +3,7 @@
 All nine existing slugs remain stable. The route /treatments/[slug] is generated from src/data/treatments.ts; unknown slugs return 404.
 
 ## Current state
-Each entry includes title, slug, category, short description, image and discussion topics. Chat 4 implements the overview and complete presentation system. Optional clinical content sections are deliberately absent until Chat 5. Generic consultation steps and FAQs are explicitly presented as general planning guidance, not as procedure-specific instructions or guarantees.
+All nine entries now include treatment-specific educational content in src/data/treatment-editorial.ts, merged with the stable base registry in src/data/treatments.ts. Each includes the seven content fields, four FAQs, related slugs, secondary photography and independent source links. The copy is an educational draft, not clinician-approved; client sign-off is mandatory.
 
 ## Authoring fields
 - overview: title, paragraphs, optional points
@@ -14,6 +14,7 @@ Each entry includes title, slug, category, short description, image and discussi
 - costs: explain relevant cost factors without inventing prices or insurance coverage
 - faqs: treatment-specific questions and answers
 - secondaryPhoto: optional approved supporting image
+- sources: independent patient education references (label and URL), rendered in a Further reading section
 - relatedSlugs: optional explicit list of other existing slugs (defaults to category peers)
 
 Absent sections are omitted, and the on-page navigation reflects only rendered sections. Generic cost and FAQ guidance is shown when no specific content is supplied. No empty placeholder panels.

@@ -38,3 +38,16 @@ The three new IDs are explicitly allowlisted. Responsive Next Image sizes and im
 
 ## Chat 3 — practice pages
 Reuse existing catalog images for About, Team and Studio. No new remote asset IDs, downloads or licenses asserted. Group photography is illustrative, not a verified provider roster, and role detail pages use original CSS/SVG geometry instead of stock headshots. When verified profiles are supplied, use consented provider portraits in public/ or explicitly approved image sources. Existing image delivery/crop and rights review remains outstanding.
+
+## Chat 5 — treatment imagery
+Selected Pexels listings for treatment-specific imagery (no downloaded binaries). Source listing descriptions checked; actual delivery, crop, subject accuracy and rights/releases require browser and client review. Photos show illustrative dental care or models, not real Forma patients, facilities or treatment outcomes.
+- Dental professionals attending to a patient in a dental chair: https://www.pexels.com/photo/dental-cleaning-3845735/
+- A dental professional comparing tooth shades with a patient: https://www.pexels.com/photo/a-dentist-holding-a-dental-shade-guide-7800663/
+- Close-up of tooth-shaped dental veneer samples: https://www.pexels.com/photo/close-up-of-teeth-veneers-6627599/
+- Hands holding transparent dental appliances and a tooth model: https://www.pexels.com/photo/hands-of-a-person-holding-clear-retainers-and-teeth-mould-13207280/
+- A dental technician working on a clear dental appliance: https://www.pexels.com/photo/close-up-of-a-dental-technician-making-an-invisalign-13085186/
+- A dentist explaining a dental model to a patient: https://www.pexels.com/photo/dentist-showing-a-dental-model-to-a-patient-12746003/
+- A dental professional holding a dental model: https://www.pexels.com/photo/dentist-holding-a-denture-model-6627274/
+- A close-up of an illustrative dental implant model: https://www.pexels.com/photo/close-up-shot-of-dental-implant-model-6502306/
+- Gloved hands holding a tooth shade guide: https://www.pexels.com/photo/close-up-photo-of-a-tooth-shade-guide-5355904/
+- An illustrative dental implant model: https://www.pexels.com/photo/close-up-shot-of-dental-implant-model-6502343/

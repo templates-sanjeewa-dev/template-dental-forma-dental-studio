@@ -54,6 +54,7 @@ export function TreatmentDetail({treatment}:{treatment:Treatment}){
     ...(content?.recovery?[{id:"recovery",label:"Recovery & care"}]:[]),
     {id:"costs",label:"Costs & insurance"},
     {id:"questions",label:"Common questions"},
+    ...(content?.sources?.length?[{id:"reading",label:"Further reading"}]:[]),
     ...(related.length?[{id:"related",label:"Related care"}]:[]),
   ];
   return <PracticePage className="tx-page tx-detail">
@@ -73,6 +74,7 @@ export function TreatmentDetail({treatment}:{treatment:Treatment}){
         <DetailSection id="costs" label="Clear information" content={content?.costs??{title:"Understand the cost of care.",paragraphs:["Ask your dental practice for an estimate of the proposed treatment, what is included, and how your insurance benefits may apply. Discuss alternatives and payment arrangements before making a decision."]}}/>
         <PracticeLink href={routes.insurance}>Explore insurance & financing</PracticeLink>
         <FAQs items={faqs}/>
+        {Boolean(content?.sources?.length)&&<section id="reading" className="tx-detail-section tx-reading" aria-labelledby="reading-title"><PracticeLabel>Patient education</PracticeLabel><h2 id="reading-title">Further reading.</h2><p>Explore independent patient information. This page provides general education and is not a substitute for individual dental advice.</p><ul>{content?.sources?.map(source=><li key={source.url}><a href={source.url}>{source.label} <span aria-hidden="true">↗</span></a></li>)}</ul></section>}
       </div>
     </div></div>
     {related.length>0&&<section className="practice-section tx-related" id="related" aria-labelledby="related-title"><div className="shell"><div className="practice-heading"><div><PracticeLabel>Explore your options</PracticeLabel><h2 id="related-title">Related care.</h2></div><p>Find out more about other treatment options to discuss with a dental professional.</p></div><div className="tx-related-grid">{related.map(item=><article key={item.slug}><PracticeLabel>{item.category} dentistry</PracticeLabel><h3>{item.title}</h3><p>{item.description}</p><PracticeLink href={treatmentPath(item.slug)}>Explore treatment<span className="fh-visually-hidden">: {item.title}</span></PracticeLink></article>)}</div></div></section>}

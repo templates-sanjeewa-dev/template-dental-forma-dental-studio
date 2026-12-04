@@ -1,5 +1,6 @@
 import { homePhotos } from "./home-content";
 import { routes } from "./routes";
+import { treatmentEditorial } from "./treatment-editorial";
 
 export type TreatmentCategory = "General" | "Cosmetic" | "Restorative";
 export type TreatmentPhoto = { image:string; alt:string; position?:string };
@@ -15,6 +16,7 @@ export type TreatmentContent = {
   costs?: TreatmentSection;
   faqs?: readonly TreatmentFaq[];
   secondaryPhoto?: TreatmentPhoto;
+  sources?: readonly {label:string;url:string}[];
 };
 export type Treatment = {
   slug:string;
@@ -39,7 +41,7 @@ export const categoryInfo: Readonly<Record<TreatmentCategory,CategoryInfo>> = {
   Restorative:{id:"restorative-care",title:"Care to restore comfort",description:"Explore treatment options for damaged or missing teeth, comfort and everyday function.",featuredSlug:"restorative-dentistry",photo:homePhotos.restorative},
 };
 
-export const treatments: readonly Treatment[] = [
+const treatmentBase: readonly Treatment[] = [
   {slug:"general-dentistry",title:"General dentistry",category:"General",description:"Everyday care for your long-term oral health.",photo:homePhotos.general,topics:["Preventive care","Routine examinations","Discussing oral health concerns"]},
   {slug:"exams-cleanings",title:"Exams & cleanings",category:"General",description:"Regular visits help you discuss your oral health and preventive care needs.",photo:homePhotos.general,topics:["Dental examination","Professional cleaning","Personalized prevention"]},
   {slug:"cosmetic-dentistry",title:"Cosmetic dentistry",category:"Cosmetic",description:"Explore options for the smile you want, with guidance on suitability and expectations.",photo:homePhotos.cosmetic,topics:["Smile consultation","Treatment options","Maintenance and expectations"]},
@@ -50,6 +52,10 @@ export const treatments: readonly Treatment[] = [
   {slug:"crowns-bridges",title:"Dental crowns & bridges",category:"Restorative",description:"Discuss options for restoring damaged teeth or replacing missing teeth.",photo:homePhotos.restorative,topics:["Assessment and alternatives","Materials and treatment planning","Maintenance"]},
   {slug:"dental-implants",title:"Dental implants",category:"Restorative",description:"Learn about implant-supported tooth replacement and the importance of an individual assessment.",photo:homePhotos.restorative,topics:["Suitability assessment","Treatment planning","Risks, recovery and maintenance"]},
 ];
+export const treatments: readonly Treatment[] = treatmentBase.map(item=>{
+  const editorial=treatmentEditorial[item.slug];
+  return editorial?{...item,...editorial,photo:editorial.photo??item.photo}:item;
+});
 export const treatmentCategories: readonly TreatmentCategory[] = ["General","Cosmetic","Restorative"];
 export function getTreatment(slug:string) { return treatments.find(t=>t.slug===slug); }
 export function treatmentPath(slug:string) { return routes.treatments + "/" + slug; }
