@@ -29,3 +29,5 @@ The audit checks all 12 full content layouts and a representative notice at 23 w
 - Verify all images load and crops remain intentional; check focus rings, internal links, no clipped text, no unintended horizontal scrolling, 200% browser zoom and text enlargement.
 - Repeat a representative route and interaction set in Firefox and Safari or on real iOS and Android devices. Confirm the prior instant-navigation and smooth-scroll warnings do not recur.
 - Record defects and rerun affected checks after fixes. The final release requires passing results, not only source changes.
+
+For the keyboard, reduced-motion, checklist, FAQ and booking interaction checks, also follow [UX-QA.md](UX-QA.md).

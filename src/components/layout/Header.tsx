@@ -18,17 +18,38 @@ export default function Header() {
     };
     const closeEscape=(event:KeyboardEvent)=>{
       if(event.key!=="Escape")return;
-      const open=Array.from(header.current?.querySelectorAll<HTMLDetailsElement>("details[open]")??[]);
-      const active=open.find(item=>item.contains(document.activeElement))??open[0];
-      if(active){closeMenus();active.querySelector("summary")?.focus();}
+      const active=Array.from(header.current?.querySelectorAll<HTMLDetailsElement>("details[open]")??[])
+        .find(item=>item.contains(document.activeElement));
+      if(active){
+        event.preventDefault();
+        closeMenus();
+        active.querySelector("summary")?.focus();
+      }
     };
+    const closeOnFocusLeave=(event:FocusEvent)=>{
+      const next=event.relatedTarget;
+      if(!(event.target instanceof Node)||!(next instanceof Node))return;
+      header.current?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach(item=>{
+        if(item.contains(event.target as Node)&&!item.contains(next))item.open=false;
+      });
+    };
+    const closeOnHistory=()=>closeMenus();
+    const element=header.current;
     const breakpoint=window.matchMedia("(max-width: 960px)");
     breakpoint.addEventListener("change",closeMenus);
     document.addEventListener("pointerdown",closeOutside);
     document.addEventListener("keydown",closeEscape);
-    return ()=>{breakpoint.removeEventListener("change",closeMenus);document.removeEventListener("pointerdown",closeOutside);document.removeEventListener("keydown",closeEscape);};
+    element?.addEventListener("focusout",closeOnFocusLeave);
+    window.addEventListener("popstate",closeOnHistory);
+    return ()=>{
+      breakpoint.removeEventListener("change",closeMenus);
+      document.removeEventListener("pointerdown",closeOutside);
+      document.removeEventListener("keydown",closeEscape);
+      element?.removeEventListener("focusout",closeOnFocusLeave);
+      window.removeEventListener("popstate",closeOnHistory);
+    };
   },[]);
-  return <header className="fh-header" ref={header}>
+  return <header className="fh-header" ref={header} onClick={event=>{if(event.target instanceof Element&&event.target.closest("a.brand"))closeMenus();}}>
     <div className="shell fh-header-inner"><Brand/>
       <nav className="fh-desktop-nav" aria-label="Main navigation">
         {navGroups.map(group=><details className={`site-nav-group ${group.columns.length>1?"site-nav-wide":""}`} name="forma-nav" key={group.label}><summary>{group.label}<span className="site-chevron" aria-hidden="true"/></summary><div className="site-nav-panel">{group.columns.map(column=><div key={column.title}><p>{column.title}</p>{column.links.map(link=><Link href={link.href} key={link.href} onClick={closeMenus}>{link.label}</Link>)}</div>)}</div></details>)}

@@ -12,7 +12,7 @@
 .forma-home .fh-hero-mark{width:clamp(65px,8vw,110px)}
 .forma-home .fh-hero-note a{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
 .forma-home .fh-trust{margin-top:clamp(28px,4vw,54px);padding:0;border-bottom:1px solid var(--line);gap:0}
-.forma-home .fh-trust-item{min-width:0;min-height:90px;padding:18px 20px;gap:12px;transition:background .2s var(--ease)}
+.forma-home .fh-trust-item{min-width:0;min-height:90px;padding:18px 20px;gap:12px;transition:background var(--motion-fast) var(--ease)}
 .forma-home .fh-trust-item:first-child{padding-left:0}
 .forma-home .fh-trust-item:last-child{padding-right:0}
 .forma-home .fh-trust-item:hover{background:#e9eee7}
@@ -34,7 +34,7 @@
 .forma-home .fh-approach-art{padding-left:18px}
 .forma-home .fh-approach-photo{aspect-ratio:1.55}
 .forma-home .fh-team-feature{aspect-ratio:1.2}
-.forma-home .fh-resource-link{display:flex;align-items:center;gap:14px;min-height:92px;padding:18px 20px;color:var(--primary);transition:background .2s var(--ease),border-color .2s var(--ease)}
+.forma-home .fh-resource-link{display:flex;align-items:center;gap:14px;min-height:92px;padding:18px 20px;color:var(--primary);transition:background var(--motion-fast) var(--ease),border-color var(--motion-fast) var(--ease)}
 .forma-home .fh-resource-link:hover{background:#fff;border-color:var(--accent)}
 .forma-home .fh-resource-link>svg{flex-shrink:0}
 .forma-home .fh-resource-text{min-width:0}
@@ -86,7 +86,7 @@
  .forma-home .fh-closing-banner{border-radius:14px}
  .forma-home .fh-closing-photo{aspect-ratio:1.35}
 }
-@media(prefers-reduced-motion:no-preference){.forma-home .fh-hero-copy{animation-duration:.45s}.forma-home .fh-hero-art{animation-duration:.6s}.forma-home .fh-section .fh-photo{animation:none}}
+
 
 /* Tablet treatment cards have one row each, rather than two cramped columns. */
 @media (min-width: 481px) and (max-width: 1100px) {

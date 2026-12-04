@@ -152,3 +152,9 @@
   .practice-principles article + article { border-top: 1px solid var(--line); }
   .practice-principles p:not(.practice-label) { font-size: var(--type-ui); }
 }
+
+/* Shared editorial links keep the same lightweight affordance as the homepage. */
+.practice-text-link svg { transition: transform var(--motion-fast) var(--ease); }
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .practice-text-link:hover svg { transform: translate(2px,-2px); }
+}

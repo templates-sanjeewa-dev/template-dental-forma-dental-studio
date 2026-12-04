@@ -67,6 +67,11 @@ try {
         await checkOverflow(label + " open menu");
         await page.keyboard.press("Escape");
         if (await menu.getAttribute("open") !== null) fail(label, "menu did not close on Escape");
+        if (!(await menu.locator("summary").evaluate(el => el === document.activeElement))) fail(label, "Escape did not restore menu focus");
+        await menu.locator("summary").press("Enter");
+        await panel.waitFor({ state: "visible" });
+        await page.locator(".fh-header-cta").focus();
+        if (await menu.getAttribute("open") !== null) fail(label, "menu did not close on focus exit");
       } else {
         const nav = page.locator(".fh-desktop-nav");
         if (!(await nav.isVisible())) fail(label, "desktop navigation hidden");
@@ -79,12 +84,31 @@ try {
         await page.goto(origin + "/book", { waitUntil: "load" });
         await page.locator('input[name="patient-type"]').first().check();
         await page.getByRole("button", { name: /Continue/ }).click();
+        if (!(await page.locator("#booking-step-title").evaluate(el => el === document.activeElement))) fail(label, "booking step heading did not receive focus");
         await page.locator('input[name="visit-type"]').first().check();
         await page.getByRole("button", { name: /Review preferences/ }).click();
         await page.getByText("No appointment has been requested or confirmed.", { exact: false }).waitFor();
         await checkOverflow(label + " booking review");
         await page.getByRole("button", { name: /Start over/ }).click();
         await page.locator('input[name="patient-type"]').first().waitFor();
+
+        await page.goto(origin + "/new-patients", { waitUntil: "load" });
+        const firstTask = page.locator(".pt-checklist input[type=checkbox]").first();
+        await firstTask.check();
+        await page.locator(".pt-checklist").getByRole("button", { name: "Reset" }).click();
+        if (await firstTask.isChecked()) fail(label, "checklist did not reset");
+        if (!(await firstTask.evaluate(el => el === document.activeElement))) fail(label, "checklist reset lost focus");
+
+        await page.goto(origin, { waitUntil: "load" });
+        const faq = page.locator(".fh-faq-item").first();
+        const question = faq.locator("summary");
+        await question.focus();
+        await question.press("Enter");
+        if (await faq.getAttribute("open") === null) fail(label, "FAQ keyboard opening failed");
+        await question.press("Space");
+        if (await faq.getAttribute("open") !== null) fail(label, "FAQ keyboard closing failed");
+        const reduced = await page.locator(".fh-hero-copy").evaluate(el => getComputedStyle(el).animationName === "none" && getComputedStyle(document.documentElement).scrollBehavior === "auto");
+        if (!reduced) fail(label, "reduced-motion styles not applied");
       }
     } catch (error) { fail(label + " interactions", error.message); }
     console.log("Checked " + label + " (" + routes.length + " routes)");

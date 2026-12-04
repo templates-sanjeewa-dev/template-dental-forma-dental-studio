@@ -16,6 +16,8 @@
   --space-section:clamp(56px,7.2vw,104px); --space-content:clamp(24px,4vw,48px);
   --space-heading:clamp(20px,3vw,40px); --space-card:clamp(20px,2.5vw,32px);
   --control-height:50px; --shadow-soft:0 12px 30px #193c3210;
+  --motion-fast:180ms; --motion-normal:220ms; --motion-image:500ms;
+  --motion-copy:400ms; --motion-art:550ms; --motion-mark:650ms;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
@@ -31,7 +33,7 @@ button,summary{cursor:pointer}
 .shell{width:min(100%,var(--shell));margin-inline:auto;padding-inline:var(--gutter)}
 .skip-link{position:fixed;z-index:100;top:12px;left:12px;padding:12px 18px;background:white;transform:translateY(-150%)}
 .skip-link:focus{transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* Reflow: permit long client-provided text to wrap without hiding overflow. */
 main, .shell { min-width: 0; }
@@ -40,4 +42,11 @@ main img { max-width: 100%; }
 @media (max-width: 480px) {
   :root { --gutter: clamp(16px, 5vw, 24px); --space-section: clamp(44px, 12vw, 56px); }
   .skip-link { max-width: calc(100% - 24px); }
+}
+
+/* Keep keyboard focus visible and avoid abrupt scroll when entering main. */
+:where(button, a, summary, input) { scroll-margin-block: 12px; }
+.skip-link { color: var(--primary); border-radius: var(--radius-control); }
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight !important; }
 }

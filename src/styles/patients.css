@@ -10,7 +10,7 @@
 .pt-hero-photo{aspect-ratio:1.12;border-radius:110px 14px 14px 14px}
 .pt-hero-mark{position:absolute;right:0;bottom:0;width:clamp(70px,8vw,114px)}
 .pt-mini-links{display:grid;gap:10px;margin-top:26px}
-.pt-resource-card{display:flex;align-items:center;gap:15px;min-height:100px;padding:20px;border:1px solid var(--pt-line);border-radius:12px;background:var(--white);color:var(--primary);transition:background .2s var(--ease),border-color .2s var(--ease)}
+.pt-resource-card{display:flex;align-items:center;gap:15px;min-height:100px;padding:20px;border:1px solid var(--pt-line);border-radius:12px;background:var(--white);color:var(--primary);transition:background var(--motion-fast) var(--ease),border-color var(--motion-fast) var(--ease)}
 .pt-resource-card:hover{background:var(--soft);border-color:var(--accent)}
 .pt-resource-card>span:nth-child(2){display:grid;gap:5px;flex:1;min-width:0}
 .pt-resource-card strong{font-size:17px;font-weight:650;line-height:1.35}
@@ -56,7 +56,7 @@
 .pt-faq-list details p{padding:0 24px 18px 0;font-size:var(--type-body)}
 .pt-plus{width:16px;height:16px;position:relative;flex-shrink:0}
 .pt-plus::before,.pt-plus::after{content:"";position:absolute;width:14px;height:1.5px;background:currentColor;left:1px;top:7px}
-.pt-plus::after{transform:rotate(90deg);transition:transform .2s var(--ease)}
+.pt-plus::after{transform:rotate(90deg);transition:transform var(--motion-fast) var(--ease)}
 .pt-faq-list details[open] .pt-plus::after{transform:rotate(0)}
 .pt-urgent{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:clamp(20px,3vw,34px);border:1px solid var(--pt-line);border-radius:14px;background:var(--paper)}
 .pt-urgent h3{font-size:21px;margin-bottom:7px}
@@ -140,3 +140,10 @@
   .pt-term-grid article:nth-child(even) { border-left: 0; }
   .pt-journey p { font-size: var(--type-ui); }
 }
+
+/* Checklist feedback and FAQ affordances without layout animation. */
+.pt-check-item:has(input:focus-visible) { outline: 2px solid var(--accent-text); outline-offset: -2px; border-radius: var(--radius-control); }
+.pt-check-item { min-height: 44px; }
+.pt-checklist-bottom button:not(:disabled):hover { background: var(--soft); }
+.pt-faq-list summary:hover { color: var(--accent-text); }
+.pt-faq-list summary:focus-visible { outline-offset: -3px; }
