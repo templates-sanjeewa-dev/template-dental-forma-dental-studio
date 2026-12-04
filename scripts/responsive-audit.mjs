@@ -30,8 +30,30 @@ const page = await browser.newPage({ reducedMotion: "reduce" });
 page.setDefaultTimeout(10000);
 let activeTest = "startup";
 page.on("pageerror", error => failures.push(activeTest + ": browser error: " + error.message));
-page.on("console", message => { if (message.type() === "error") failures.push(activeTest + ": console error: " + message.text()); });
-page.on("response", response => { if (response.status() >= 400 && response.request().resourceType() === "image") failures.push(activeTest + ": image HTTP " + response.status() + " " + response.url()); });
+let expectedNotFoundPath = null;
+function isExpectedNotFound(url, status) {
+  if (!expectedNotFoundPath || status !== 404) return false;
+  const target = new URL(url, origin);
+  return target.origin === new URL(origin).origin && target.pathname === expectedNotFoundPath;
+}
+page.on("console", message => {
+  if (message.type() !== "error") return;
+  // Chromium reports expected negative-navigation 404s as console errors.
+  // During these tests, HTTP response monitoring below catches unrelated errors,
+  // and the test still requires the actual custom not-found UI.
+  if (expectedNotFoundPath && /^Failed to load resource: the server responded with a status of 404 \(Not Found\)$/.test(message.text())) {
+    const source = message.location().url;
+    if (!source || isExpectedNotFound(source, 404)) return;
+  }
+  failures.push(activeTest + ": console error: " + message.text());
+});
+page.on("response", response => {
+  if (response.status() < 400) return;
+  if (isExpectedNotFound(response.url(), response.status())) return;
+  if (expectedNotFoundPath || response.request().resourceType() === "image") {
+    failures.push(activeTest + ": unexpected HTTP " + response.status() + " " + response.url());
+  }
+});
 const fail = (label, reason) => failures.push(label + ": " + reason);
 
 async function checkOverflow(label) {
@@ -155,11 +177,14 @@ try {
   }
   activeTest = "unknown routes";
   for (const route of ["/not-a-real-route", "/treatments/not-a-real-treatment", "/team/not-a-real-person", "/journal/not-a-real-article"]) {
+    expectedNotFoundPath = route;
+    activeTest = "unknown route " + route;
     try {
       const response = await page.goto(origin + route, { waitUntil: "load" });
       if (![200, 404].includes(response?.status())) fail(route, "unexpected HTTP status " + response?.status());
       await page.getByText("This page could not be found.", { exact: false }).waitFor({ state: "visible" });
     } catch (error) { fail(route, error.message); }
+    finally { expectedNotFoundPath = null; }
   }
 } finally {
   await browser.close();
