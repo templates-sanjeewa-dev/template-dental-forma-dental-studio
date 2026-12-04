@@ -7,6 +7,7 @@ import "@/styles/home-final.css";
 import "@/styles/practice.css";
 import "@/styles/treatments.css";
 import "@/styles/patients.css";
+import "@/styles/visit.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { site } from "@/config/site";

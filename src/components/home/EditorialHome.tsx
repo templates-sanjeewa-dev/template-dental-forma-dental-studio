@@ -5,6 +5,7 @@ import { homePhotos, carePrinciples, treatmentDetails } from "@/data/home-conten
 import { featuredTreatments } from "@/data/practice";
 import { patientFaqs } from "@/data/patient-resources";
 import { site } from "@/config/site";
+import { phoneHref } from "@/lib/contact";
 
 type PhotoData = { image: string; alt: string };
 
@@ -127,9 +128,10 @@ export function Questions() {
 }
 
 export function Appointment() {
+  const phone=phoneHref(site.contact.phone);
   return <section className="fh-appointment fh-dark" id="visit" aria-labelledby="appointment-title"><div className="shell">
     <div className="fh-closing-banner">
-      <div className="fh-appointment-copy"><Label>Your smile. Your journey.</Label><h2 id="appointment-title">Something to<br/><em>smile about.</em></h2><p>A better dental experience begins with a conversation. Find the next step that feels right for you.</p><div className="fh-closing-actions"><LinkButton href={routes.book} light>Book a visit</LinkButton><TextLink href={routes.contact}>Contact the practice</TextLink></div>{site.contact.phone&&<a className="fh-closing-phone" href={"tel:"+site.contact.phone}>Call {site.contact.phone}</a>}</div>
+      <div className="fh-appointment-copy"><Label>Your smile. Your journey.</Label><h2 id="appointment-title">Something to<br/><em>smile about.</em></h2><p>A better dental experience begins with a conversation. Find the next step that feels right for you.</p><div className="fh-closing-actions"><LinkButton href={routes.book} light>Book a visit</LinkButton><TextLink href={routes.contact}>Contact the practice</TextLink></div>{phone&&<a className="fh-closing-phone" href={phone}>Call {site.contact.phone}</a>}</div>
       <Photo photo={homePhotos.closing} className="fh-closing-photo" sizes="(max-width: 760px) 90vw, (max-width: 1440px) 44vw, 620px"/>
     </div>
   </div></section>;

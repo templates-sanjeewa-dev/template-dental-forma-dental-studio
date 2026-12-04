@@ -54,3 +54,6 @@ Selected Pexels listings for treatment-specific imagery (no downloaded binaries)
 
 ## Chat 6 — patient pages
 New Patients reuses existing general-care and consultation stock references. Insurance and Patient Resources use original typographic/CSS/SVG brand compositions rather than additional remote images. No new photo IDs or external assets. Existing image permissions and browser validation remain outstanding.
+
+## Chat 7 — contact and emergency
+Reuse the existing studio image for Contact. Emergency uses typographic information hierarchy instead of distracting photography. No new stock assets or map embeds.

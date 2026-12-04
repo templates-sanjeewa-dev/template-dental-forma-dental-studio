@@ -4,9 +4,12 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import Brand from "@/components/ui/Brand";
 import { navGroups, routes } from "@/data/routes";
+import { site } from "@/config/site";
+import { phoneHref } from "@/lib/contact";
 
 export default function Header() {
   const header = useRef<HTMLElement>(null);
+  const phone=phoneHref(site.contact.phone);
   function closeMenus() { header.current?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach(item=>{item.open=false;}); }
   useEffect(()=>{
     const closeOutside=(event:PointerEvent)=>{
@@ -31,8 +34,9 @@ export default function Header() {
         {navGroups.map(group=><details className={`site-nav-group ${group.columns.length>1?"site-nav-wide":""}`} name="forma-nav" key={group.label}><summary>{group.label}<span className="site-chevron" aria-hidden="true"/></summary><div className="site-nav-panel">{group.columns.map(column=><div key={column.title}><p>{column.title}</p>{column.links.map(link=><Link href={link.href} key={link.href} onClick={closeMenus}>{link.label}</Link>)}</div>)}</div></details>)}
         <Link href={routes.contact} onClick={closeMenus}>Contact</Link>
       </nav>
+      {phone&&<a className="site-contact-link" href={phone}>{site.contact.phone}</a>}
       <Link className="fh-button fh-header-cta" href={routes.book} onClick={closeMenus}>Book a visit <span aria-hidden="true">↗</span></Link>
-      <details className="fh-mobile-menu"><summary aria-label="Toggle navigation"><span>Menu</span><span className="fh-menu-icon" aria-hidden="true"/></summary><nav aria-label="Mobile navigation">{navGroups.map(group=><div className="site-mobile-group" key={group.label}><p>{group.label}</p>{group.columns.flatMap(column=>column.links).map(link=><Link key={link.href} href={link.href} onClick={closeMenus}>{link.label}</Link>)}</div>)}<Link href={routes.contact} onClick={closeMenus}>Contact</Link><Link href={routes.book} className="fh-button" onClick={closeMenus}>Book a visit <span aria-hidden="true">↗</span></Link></nav></details>
+      <details className="fh-mobile-menu"><summary aria-label="Toggle navigation"><span>Menu</span><span className="fh-menu-icon" aria-hidden="true"/></summary><nav aria-label="Mobile navigation">{navGroups.map(group=><div className="site-mobile-group" key={group.label}><p>{group.label}</p>{group.columns.flatMap(column=>column.links).map(link=><Link key={link.href} href={link.href} onClick={closeMenus}>{link.label}</Link>)}</div>)}<Link href={routes.contact} onClick={closeMenus}>Contact</Link>{phone&&<a href={phone} onClick={closeMenus}>Call {site.contact.phone}</a>}<Link href={routes.book} className="fh-button" onClick={closeMenus}>Book a visit <span aria-hidden="true">↗</span></Link></nav></details>
     </div>
   </header>;
 }

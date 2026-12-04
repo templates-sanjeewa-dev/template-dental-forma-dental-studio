@@ -6,7 +6,20 @@ export type PracticeDetails = {
   tagline: string;
   description: string;
   isDemo: boolean;
-  contact: { phone: string | null; address: string | null; hours: readonly { day: string; hours: string }[] };
+  contact: {
+    phone: string | null;
+    email: string | null;
+    address: string | null;
+    hours: readonly { day: string; hours: string }[];
+    hoursNote: string | null;
+    directionsUrl: string | null;
+    parking: string | null;
+    accessibility: string | null;
+    arrivalNote: string | null;
+    emergencyPhone: string | null;
+    afterHours: string | null;
+    offersUrgentCare: boolean;
+  };
   financial: {
     insuranceNetworks: readonly { name:string; note?:string }[];
     paymentMethods: readonly string[];
@@ -22,7 +35,11 @@ export const site: PracticeDetails = {
   tagline: "Dentistry, thoughtfully reimagined.",
   description: "Thoughtful, patient-centered general and cosmetic dentistry.",
   isDemo: true,
-  contact: { phone: null, address: null, hours: [] },
+  contact: {
+    phone: null, email: null, address: null, hours: [], hoursNote: null,
+    directionsUrl: null, parking: null, accessibility: null, arrivalNote: null,
+    emergencyPhone: null, afterHours: null, offersUrgentCare: false,
+  },
   financial: { insuranceNetworks: [], paymentMethods: [], financingOptions: [] },
   integrations: { booking: null, patientPortal: null, forms: null, payment: null },
 };

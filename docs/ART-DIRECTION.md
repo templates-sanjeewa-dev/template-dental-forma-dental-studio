@@ -32,3 +32,6 @@ Treatment index uses a split editorial hero, category jump links and three image
 
 ## Commercial roadmap / Chat 6
 Patient pages have complementary compositions: the new-patient photography-led hero and interactive preparation checklist, the insurance page's original typographic finance graphic and structured terminology grid, and the patient resource hub's branded geometric hero and service cards. Native FAQ disclosures, direct links, responsive layouts, clear financial information and closing actions reuse the established design system. Scoped styling in patients.css. Existing images reused; no fabricated insurance logos or promotional financing claims.
+
+## Commercial roadmap / Chat 7
+Contact uses a photographic hero, practical three-column contact/location/hours panel and a branded directions composition. Emergency prioritizes readable medical red flags and direct-contact guidance above educational content, without a routine appointment CTA on the emergency page itself. Scoped responsive layouts, native FAQs and no embedded map. Actual practice details stay unset pending client onboarding.
