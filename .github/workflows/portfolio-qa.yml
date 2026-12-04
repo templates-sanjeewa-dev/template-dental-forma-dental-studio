@@ -1,0 +1,58 @@
+name: Portfolio QA
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-qa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      QA_BASE_URL: http://127.0.0.1:3000
+      QA_SCREENSHOTS: qa-artifacts/screenshots
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Runtime dependency audit
+        run: npm audit --omit=dev
+      - name: Install optional browser test tools
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Start production server and run checks
+        shell: bash
+        run: |
+          mkdir -p qa-artifacts
+          npm run start -- --hostname 127.0.0.1 > qa-artifacts/server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=false
+          for attempt in {1..60}; do
+            if curl --fail --silent "$QA_BASE_URL/" > /dev/null; then ready=true; break; fi
+            sleep 1
+          done
+          if [ "$ready" != true ]; then cat qa-artifacts/server.log; exit 1; fi
+          set -o pipefail
+          npm run smoke 2>&1 | tee qa-artifacts/smoke.log
+          node scripts/responsive-audit.mjs 2>&1 | tee qa-artifacts/responsive.log
+      - name: Upload QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-qa-evidence
+          path: qa-artifacts/
+          if-no-files-found: ignore
+          retention-days: 7

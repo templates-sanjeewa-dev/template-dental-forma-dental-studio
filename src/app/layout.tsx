@@ -19,7 +19,7 @@ const heading = Manrope({ variable: "--font-heading", subsets: ["latin"], displa
 
 export const metadata: Metadata = {
   title: { default: site.name+" | "+site.tagline, template: "%s | "+site.name },
-  description: site.description,
+  description: site.isDemo ? "A fictional dental practice website concept. Portfolio demonstration only." : site.description,
   // Deliberately keep the fictional demo out of search results. Real-client
   // indexing requires a separate review, even if site.isDemo is changed.
   robots: { index: false, follow: false },

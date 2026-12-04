@@ -44,3 +44,7 @@ This checks all 28 content URLs, HTTP status, noindex/nofollow, baseline headers
 ## Launch boundaries
 
 No live deployment, npm audit, image localization, browser test or legal rights verification was performed by the source-only technical pass. Do not claim Lighthouse scores, WCAG compliance, HIPAA compliance, or fully tested security until appropriate verification. Confirm asset permission and brand clearance, complete QA and publish the portfolio case study before marketing. A separate real-client onboarding process is required for clinical content, local SEO, legal notices and integrations.
+
+## Final QA workflow
+
+The `Portfolio QA` GitHub Actions workflow runs for dev pushes and manual dispatch. It installs the committed lockfile, checks lint/types/build and runtime vulnerabilities, then runs HTTP and Chromium checks against a local production server. Screenshots and logs are uploaded as private workflow artifacts. It does not deploy or merge. The dynamic route smoke check distinguishes Next.js streamed not-found responses (HTTP 200 with noindex and error content) from real successful pages; rendered error UI must still pass browser checks. See https://nextjs.org/docs/app/api-reference/file-conventions/not-found. Verify public host behavior separately, including actual images, sharing URLs and headers. Use the marketing handoff only after release approval.
