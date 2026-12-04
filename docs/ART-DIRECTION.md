@@ -26,3 +26,6 @@ Homepage refinement: improve desktop hero proportions, compact section spacing a
 
 ## Commercial roadmap / Chat 3
 Distinct practice pages use shared PracticeEditorial primitives and practice.css, scoped to the new layouts. About uses a split hero, manifesto, four principles and a dark patient journey. Team uses a broad photography-led introduction and original geometric role cards, with verified provider cards rendered only when supplied. Studio uses a wide architectural hero, a sage experience section and asymmetric gallery. Every page has breadcrumbs, cross-page navigation and a closing appointment action. Provider/role details use a shared dynamic route. Homepage composition remains unchanged.
+
+## Commercial roadmap / Chat 4
+Treatment index uses a split editorial hero, category jump links and three image-led care categories with accessible service rows. The reusable detail page uses a photographic hero, desktop sticky contents navigation that becomes inline on mobile, section-based editorial reading flow, process steps, native FAQ disclosures, related service cards, urgent-care guidance and appointment CTA. Optional content sections only render when supplied. Existing practice palette and primitives are reused. The template does not imply treatment availability, outcomes, pricing or real booking. Current shared photos are provisional.

@@ -37,4 +37,5 @@ Run npm ci, npm run lint, npx tsc --noEmit and npm run build in a local environm
 - Chat 1: route registry, shared navigation/layout, content models and initial pages established on dev.
 - Chat 2: homepage cross-page journeys, image-source review, responsive spacing/crops and final CTA implemented. Booking preference UI is centralized at /book; no patient data collection. Browser rendering, image delivery, lint/typecheck and production build remain verification gates. No dependencies changed.
 - Chat 3: bespoke About, Team and Studio editorial pages; dynamic team detail route with two non-person role pages and verified provider profile rendering. Scoped shared practice styles and client onboarding guidance. No new dependencies or images.
-- Next: Chat 4 — treatment system and flexible service detail layouts.
+- Chat 4: treatments overview, category navigation and editorial treatment detail template for all nine stable service URLs. Typed optional overview, suitability, process, benefits/limitations, recovery, costs, FAQ, secondary image and related-care fields. Initial descriptions and general consultation guidance remain; treatment-specific content and media are next. No new dependencies or imagery.
+- Next: Chat 5 — complete treatment-specific content, media, FAQs and cross-linking.
