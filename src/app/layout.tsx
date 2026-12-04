@@ -12,6 +12,7 @@ import "@/styles/booking.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { site } from "@/config/site";
+import { getMetadataBase } from "@/lib/metadata-base";
 
 const sans = Inter({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
 const heading = Manrope({ variable: "--font-heading", subsets: ["latin"], display: "swap" });
@@ -19,8 +20,23 @@ const heading = Manrope({ variable: "--font-heading", subsets: ["latin"], displa
 export const metadata: Metadata = {
   title: { default: site.name+" | "+site.tagline, template: "%s | "+site.name },
   description: site.description,
+  // Deliberately keep the fictional demo out of search results. Real-client
+  // indexing requires a separate review, even if site.isDemo is changed.
   robots: { index: false, follow: false },
-  icons: { icon: "/brand/forma-icon.svg" },
+  metadataBase: getMetadataBase(),
+  icons: { icon: { url: "/brand/forma-icon.svg", type: "image/svg+xml" } },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: site.name,
+    title: site.name + (site.isDemo ? " | Website concept" : ""),
+    description: site.isDemo ? "A fictional dental practice website concept. Portfolio demonstration only." : site.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.name + (site.isDemo ? " | Website concept" : ""),
+    description: site.isDemo ? "A fictional dental practice website concept. Portfolio demonstration only." : site.description,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

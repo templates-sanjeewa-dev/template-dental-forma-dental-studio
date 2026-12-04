@@ -1,0 +1,3 @@
+# Allow crawling so search engines can discover the intentional noindex metadata.
+User-agent: *
+Allow: /

@@ -57,3 +57,6 @@ New Patients reuses existing general-care and consultation stock references. Ins
 
 ## Chat 7 — contact and emergency
 Reuse the existing studio image for Contact. Emergency uses typographic information hierarchy instead of distracting photography. No new stock assets or map embeds.
+
+## Final polish — technical asset delivery
+The current source catalog retains 23 exact Pexels photo IDs, including all full-client treatment content. Earlier unused homepage components and placeholder SVGs are removed; the original brand favicon remains. The image optimizer is configured for WebP with a one-day minimum cache lifetime (host behavior may differ), restricted HTTPS URLs, no SVG optimization and no local-IP fetches. Inter and Manrope continue to be bundled through next/font with Latin subsets and swap behavior; no new font requests or weights were added. No photographs have been downloaded or replaced: rights, releases, correct subject descriptions, actual delivery and crop verification remain explicit pre-release checks. Use approved local optimized copies when rights and provenance are confirmed. The generated social preview is original typographic brand artwork without stock-photo subjects.
